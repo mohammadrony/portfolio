@@ -37,7 +37,7 @@
 \section*{Summary}
 \hrule
 \vspace{2pt}
-DevOps Engineer with 3+ years of hands-on experience building, automating, and securing cloud infrastructure across AWS, GCP, and Azure. Leads DevSecOps initiatives with Kubernetes, OpenShift, Terraform, Pulumi, GitOps (ArgoCD), dynamic autoscaling (Karpenter, KEDA), HashiCorp Vault, observability, and GPU-backed LLM hosting (Ollama), backed by hands-on JavaScript, Next.js, Vue, and Python development experience.
+DevOps Engineer with 3+ years of hands-on experience building, automating, and securing cloud infrastructure across AWS, GCP, and Azure. Leads DevSecOps initiatives with Kubernetes, OpenShift, Terraform, Pulumi, GitOps (ArgoCD), dynamic autoscaling (Karpenter, KEDA), HashiCorp Vault, observability, and GPU-backed LLM hosting, backed by hands-on JavaScript, Next.js, Vue, and Python development experience.
 
 %------------------------------------------------------------
 \vspace{-4pt}
@@ -49,14 +49,13 @@ DevOps Engineer with 3+ years of hands-on experience building, automating, and s
 \textit{Nov 2025 -- Present}
 \begin{itemize}[leftmargin=*, itemsep=0.08em, topsep=0pt]
     \item Lead DevSecOps, establishing zero-trust secrets, container security, GitOps, and SOC 2 Type II controls.
-    \item Deployed and managed multi-tenant AWS EKS infrastructure with Terraform, Karpenter, and KEDA.
-    \item Built GitOps CI/CD pipelines (ArgoCD, Helm, GitHub Actions) with SAST scanning and container signing.
-    \item Integrated HashiCorp Vault and External Secrets Operator for centralized zero-trust secrets management.
-    \item Configured NVIDIA GPU Operator on Kubernetes to host containerized Ollama LLM endpoints for apps.
-    \item Enforced cluster security with Kyverno policies, RBAC, default-deny network rules, and WireGuard.
-    \item Built observability with OpenTelemetry and Grafana for metrics, log aggregation, and distributed tracing.
-    \item Developed event-driven backend services and containerized apps in Python and JavaScript for deployment.
-    \item Contributed frontend features and authentication across web applications in Next.js.
+    \item Deployed and managed multi-tenant AWS EKS clusters with modular Terraform, Karpenter, and KEDA scaling.
+    \item Built GitOps CI/CD pipelines (ArgoCD, Helm, GitHub Actions) with SAST, SCA, secret, IaC, and image scanning.
+    \item Integrated HashiCorp Vault and External Secrets Operator for centralized zero-trust secrets across clusters.
+    \item Configured NVIDIA GPU Operator on Kubernetes to host containerized Ollama LLM inference endpoints for apps.
+    \item Enforced cluster security with Kyverno policies, RBAC, default-deny NetworkPolicies, NetBird VPN, and SSO.
+    \item Built observability with OpenTelemetry, Grafana (Loki, Tempo), and OpenObserve for logs, metrics, and tracing.
+    \item Developed containerized Python and JavaScript backend services alongside Next.js frontend auth features.
 \end{itemize}
 
 \vspace{0.02in}
@@ -64,9 +63,13 @@ DevOps Engineer with 3+ years of hands-on experience building, automating, and s
 \hfill \textit{DevOps Engineer (Part-time)} \\
 \textit{Nov 2025 -- Present}
 \begin{itemize}[leftmargin=*, itemsep=0.08em, topsep=0pt]
-    \item Configured Microsoft Azure infrastructure with secure VNets, private endpoints, and Entra ID governance.
-    \item Deployed and operated container workloads on Red Hat OpenShift with RBAC and ingress controllers.
-    \item Provisioned and automated cloud environments across GCP and Azure using reusable, modular Bicep templates.
+    \item Migrated legacy VM workloads to private Azure AKS clusters with Cilium CNI, Karpenter, and KEDA autoscaling.
+    \item Provisioned AKS, Azure PostgreSQL, Blob Storage, Key Vault, ACR, and VNets with modular Azure Bicep IaC.
+    \item Configured Azure API Management (APIM) gateway endpoints routing backend traffic to Azure Container Apps.
+    \item Configured Azure VNets, subnet NSGs, private endpoints, static ingress IPs, and Microsoft Entra ID governance.
+    \item Built GitOps delivery with ArgoCD, Kargo promotion, External Secrets (Azure Key Vault), and Kyverno policies.
+    \item Troubleshot Azure Load Balancer probes via Azure Monitor metrics and analyzed audit logs in Log Analytics.
+    \item Deployed and operated containerized Red Hat OpenShift workloads with RBAC, NetworkPolicies, and ingress.
 \end{itemize}
 
 \vspace{0.02in}
@@ -74,8 +77,7 @@ DevOps Engineer with 3+ years of hands-on experience building, automating, and s
 \hfill \textit{Junior DevOps Engineer} \\
 \textit{Sep 2023 -- Aug 2025}
 \begin{itemize}[leftmargin=*, itemsep=0.08em, topsep=0pt]
-    \item Built CI/CD pipelines using Jenkins, ArgoCD, and GitHub Actions, automating with Bash and Python.
-    \item Deployed microservices on Kubernetes with GitOps and blue-green/canary deployment strategies.
+    \item Built CI/CD and GitOps pipelines (Jenkins, ArgoCD, GitHub Actions) for Kubernetes blue-green/canary rollouts.
     \item Managed AWS and DigitalOcean cloud infrastructure, Linux servers, and production deployment environments.
     \item Introduced observability stack (Prometheus, Grafana, OpenTelemetry), improving incident visibility across teams.
 \end{itemize}
@@ -92,9 +94,9 @@ DevOps Engineer with 3+ years of hands-on experience building, automating, and s
 \vspace{2pt}
 \textbf{Infrastructure \& Cloud:} Linux, AWS, Azure, GCP, Docker, Kubernetes, OpenShift, Karpenter, KEDA \\
 \textbf{IaC \& CI/CD:} Terraform, Pulumi, Bicep, Ansible, Jenkins, ArgoCD, Git, GitHub Actions, Helm, Kustomize \\
-\textbf{Security:} HashiCorp Vault, External Secrets, Kyverno, Trivy, SAST, RBAC, OAuth, Network Policies, SOC 2 Type II \\
-\textbf{Observability:} Prometheus, Grafana, CloudWatch, OpenTelemetry \\
-\textbf{Development \& Scripting:} JavaScript, TypeScript, Next.js, Vue, Python, Bash, K6 \\
+\textbf{Security:} HashiCorp Vault, External Secrets, Kyverno, Trivy, SAST/SCA, RBAC, OAuth, Network Policies, SOC 2 Type II \\
+\textbf{Observability:} Prometheus, Grafana (Loki, Tempo), OpenTelemetry, OpenObserve, Azure Monitor, CloudWatch \\
+\textbf{Development \& Scripting:} JavaScript, TypeScript, Next.js, Vue, Python, Bash \\
 \textbf{Databases \& AI Platforms:} PostgreSQL, MySQL, Oracle, MSSQL, Redis, NVIDIA GPU Operator, Ollama, MinIO
 
 %------------------------------------------------------------

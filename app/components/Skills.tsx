@@ -75,6 +75,8 @@ const skillCategories: SkillCategory[] = [
       { name: "Prometheus", level: "advanced", category: "Observability" },
       { name: "Grafana", level: "advanced", category: "Observability" },
       { name: "OpenTelemetry", level: "intermediate", category: "Observability" },
+      { name: "OpenObserve", level: "intermediate", category: "Observability" },
+      { name: "Azure Monitor", level: "intermediate", category: "Observability" },
       { name: "CloudWatch", level: "intermediate", category: "Observability" },
     ]
   },
@@ -87,7 +89,6 @@ const skillCategories: SkillCategory[] = [
       { name: "MySQL", level: "advanced", category: "Databases" },
       { name: "Redis", level: "intermediate", category: "Databases" },
       { name: "Ollama", level: "intermediate", category: "Tools" },
-      { name: "k6", level: "intermediate", category: "Tools" },
     ]
   },
 ];
