@@ -24,11 +24,11 @@ const journeyItems: JourneyItem[] = [
     period: "Nov 2025 - Present",
     icon: "💼",
     highlights: [
-      "Multi-tenant AWS EKS with Terraform, Karpenter, KEDA, and ArgoCD GitOps",
-      "CI/CD security pipelines with SAST, SCA, secret, IaC, and image scanning",
-      "Vault & External Secrets, Kyverno, NetBird VPN, centralized SSO, and SOC 2 Type II",
-      "OpenTelemetry, Grafana (Loki, Tempo), and OpenObserve observability stack",
-      "NVIDIA GPU Operator hosting containerized Ollama LLM endpoints"
+      "Multi-tenant AWS EKS with Terraform, Karpenter & KEDA",
+      "CI/CD with SAST, SCA, secret, IaC & image scanning",
+      "Vault, Kyverno, NetBird VPN, SSO & SOC 2 Type II",
+      "OpenTelemetry, Grafana (Loki, Tempo) & OpenObserve",
+      "Azure APIM endpoints & GPU Ollama LLM hosting"
     ]
   },
   {
@@ -40,10 +40,10 @@ const journeyItems: JourneyItem[] = [
     period: "Nov 2025 - Present",
     icon: "💼",
     highlights: [
-      "Migrated legacy VMs to private Azure AKS with Cilium CNI, Karpenter, and KEDA",
-      "Modular Azure Bicep for AKS, PostgreSQL, Blob Storage, Key Vault, ACR, and VNets",
-      "GitOps delivery with ArgoCD, Kargo, External Secrets, Kyverno, and Azure APIM",
-      "Red Hat OpenShift workloads with RBAC, NetworkPolicies, and Azure Monitor diagnostics"
+      "Private Azure AKS with Cilium CNI, Karpenter & KEDA",
+      "Modular Azure Bicep for AKS, PostgreSQL & Blob Storage",
+      "ArgoCD, Kargo, External Secrets, Kyverno & OpenShift",
+      "Azure VNets, NSGs, private endpoints & Azure Monitor"
     ]
   },
   {
