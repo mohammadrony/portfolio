@@ -22,11 +22,14 @@ export async function POST(request: Request) {
     const timeline = (body.timeline ?? '').trim().slice(0, 80);
     const details = (body.details ?? '').trim().slice(0, 3000);
 
-    if (!name || !EMAIL_RE.test(email) || details.length < 10) {
-      return NextResponse.json(
-        { error: 'Please provide your name, a valid email, and a short summary of your project.' },
-        { status: 400 }
-      );
+    if (!name) {
+      return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });
+    }
+    if (!EMAIL_RE.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+    if (details.length < 2) {
+      return NextResponse.json({ error: 'Please enter a message.' }, { status: 400 });
     }
 
     // Forward to contact@mohammadrony.com via Resend when RESEND_API_KEY is configured
