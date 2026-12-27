@@ -25,13 +25,13 @@ export default function SiteNav() {
           href="/"
           className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0 group"
         >
-          <span className="inline-flex items-center justify-center h-7 w-7 rounded-md bg-[var(--accent-soft)] border border-[var(--accent)]/20 p-1 transition-colors group-hover:border-[var(--accent)]">
+          <span className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-white border border-[var(--accent)]/25 p-0.5 shadow-xs transition-all group-hover:border-[var(--accent)] group-hover:shadow-sm overflow-hidden">
             <img
-              src="/logo-dark.svg"
+              src="/logo-3d.png"
               alt=""
-              width={18}
-              height={18}
-              className="h-full w-full object-contain"
+              width={28}
+              height={28}
+              className="h-full w-full object-contain mix-blend-multiply"
               aria-hidden="true"
             />
           </span>

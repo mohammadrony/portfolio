@@ -60,10 +60,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon-black.png', media: '(prefers-color-scheme: light)' },
-      { url: '/favicon-white.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/logo-3d.png', type: 'image/png' },
     ],
-    apple: '/favicon-black.png',
+    apple: '/logo-3d.png',
   },
 };
 
