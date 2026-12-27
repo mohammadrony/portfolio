@@ -23,20 +23,19 @@ export default function SiteNav() {
       <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0 group"
+          aria-label={SITE_CONFIG.name}
+          className="inline-flex items-center gap-2 text-[var(--ink)] whitespace-nowrap shrink-0 group"
         >
-          <span className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-white border border-[var(--accent)]/25 p-0.5 shadow-xs transition-all group-hover:border-[var(--accent)] group-hover:shadow-sm overflow-hidden">
-            <img
-              src="/logo-3d.png"
-              alt=""
-              width={28}
-              height={28}
-              className="h-full w-full object-contain mix-blend-multiply"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="group-hover:text-[var(--accent)] transition-colors">
-            {SITE_CONFIG.domain}
+          <img
+            src="/logo-3d.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+            aria-hidden="true"
+          />
+          <span className="font-calligraphic text-xl font-semibold tracking-wide group-hover:text-[var(--accent)] transition-colors">
+            M.R.
           </span>
         </Link>
 
