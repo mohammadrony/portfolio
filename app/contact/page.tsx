@@ -131,8 +131,8 @@ export default function ContactPage() {
         <div className="max-w-2xl mx-auto px-6 space-y-6">
           <div className="space-y-2">
             <p className={designSystem.typography.eyebrow}>Contact</p>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-              Get in Touch
+            <h1 className="font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] text-[var(--ink)]">
+              Get in <span className="italic text-[var(--accent)]">Touch</span>
             </h1>
             <p className="text-sm text-[var(--ink-muted)]">
               Share your goal, stack, or engineering challenge below, or{' '}

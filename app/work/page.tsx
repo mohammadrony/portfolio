@@ -28,8 +28,8 @@ export default function WorkPage() {
       <section className="py-14 sm:py-16 border-b border-[var(--border)] bg-dot-grid">
         <div className="max-w-4xl mx-auto px-6">
           <p className={designSystem.typography.eyebrow}>Work</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-            Selected Projects
+          <h1 className="mt-2 font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] text-[var(--ink)]">
+            Selected <span className="italic text-[var(--accent)]">Projects</span>
           </h1>
 
           <div
@@ -49,8 +49,8 @@ export default function WorkPage() {
                   className={classNames(
                     'whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium border transition-colors',
                     isActive
-                      ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
-                      : 'bg-[var(--surface)] text-[var(--ink-muted)] border-[var(--border-strong)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
+                      ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                      : 'bg-[var(--surface)] text-[var(--ink-muted)] border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                   )}
                 >
                   {category}

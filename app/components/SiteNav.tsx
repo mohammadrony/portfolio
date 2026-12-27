@@ -23,13 +23,21 @@ export default function SiteNav() {
       <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0 group"
         >
-          <span
-            className="h-2 w-2 rounded-full bg-[var(--accent)]"
-            aria-hidden="true"
-          />
-          {SITE_CONFIG.domain}
+          <span className="inline-flex items-center justify-center h-7 w-7 rounded-md bg-[var(--accent-soft)] border border-[var(--accent)]/20 p-1 transition-colors group-hover:border-[var(--accent)]">
+            <img
+              src="/logo-dark.svg"
+              alt=""
+              width={18}
+              height={18}
+              className="h-full w-full object-contain"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="group-hover:text-[var(--accent)] transition-colors">
+            {SITE_CONFIG.domain}
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">

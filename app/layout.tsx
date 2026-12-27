@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Geist, Geist_Mono } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+
+const cormorant = Cormorant_Garamond({
+  variable: '--font-calligraphic',
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+});
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,7 +22,7 @@ const geistMono = Geist_Mono({
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f8f7f3',
+  themeColor: '#fafaf8',
 };
 
 export const metadata: Metadata = {
@@ -155,7 +162,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${cormorant.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

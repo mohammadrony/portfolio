@@ -29,8 +29,8 @@ export default function ServicesPage() {
       <section className="py-14 sm:py-16 border-b border-[var(--border)] bg-dot-grid">
         <div className="max-w-4xl mx-auto px-6 space-y-3">
           <p className={designSystem.typography.eyebrow}>How I Work</p>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-            Goal-Based Engineering Ownership
+          <h1 className="font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] text-[var(--ink)]">
+            Goal-Based Engineering <span className="italic text-[var(--accent)]">Ownership</span>
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
             I focus on complete technical outcomes rather than day-to-day ticket queues. Every
