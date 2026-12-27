@@ -53,10 +53,20 @@ export default function DocsNav({
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0"
+          aria-label={SITE_CONFIG.name}
+          className="inline-flex items-center gap-2 text-[var(--ink)] whitespace-nowrap shrink-0 group"
         >
-          <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-          {SITE_CONFIG.domain}
+          <img
+            src="/logo-3d.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+            aria-hidden="true"
+          />
+          <span className="font-calligraphic text-xl font-semibold tracking-wide group-hover:text-[var(--accent)] transition-colors">
+            M. Rony
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1 ml-4" aria-label="Main navigation">

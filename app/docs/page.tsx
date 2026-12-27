@@ -37,15 +37,15 @@ export default function DocsLandingPage() {
 
         <main id="main-content" className="max-w-4xl mx-auto px-6 py-14 sm:py-16">
           <div className="mb-12">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
               Documentation
             </p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-              Technical Knowledge Base
+            <h1 className="mt-2 font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] text-[var(--ink)]">
+              Technical <span className="italic text-[var(--accent)]">Knowledge Base</span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[var(--ink-muted)] max-w-xl mb-7">
               Engineering notes and guides across Linux, Kubernetes, Docker, Cloud, and Databases.{' '}
-              <span className="font-mono text-xs text-[var(--ink)]">{totalDocs} docs</span>
+              <span className="font-mono text-xs text-[var(--accent)]">{totalDocs} docs</span>
             </p>
 
             <SearchModalTrigger />

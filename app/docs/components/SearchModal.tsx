@@ -93,14 +93,14 @@ export default function SearchModal({ isOpen, onClose }: Props) {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4">
       <button
         type="button"
-        className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-default"
+        className="absolute inset-0 bg-[var(--surface-dark)]/45 backdrop-blur-sm cursor-default"
         onClick={onClose}
         aria-label="Close search"
       />
-      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div className="relative w-full max-w-xl bg-[var(--surface)] rounded-2xl shadow-2xl border border-[var(--border-strong)] overflow-hidden">
         {/* Search input */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
-          <svg className="w-5 h-5 text-slate-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)] focus-within:border-[var(--accent)]/50 transition-colors">
+          <svg className="w-4 h-4 text-[var(--accent)] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <circle cx="11" cy="11" r="8"/>
             <path d="M21 21l-4.35-4.35"/>
           </svg>
@@ -110,12 +110,12 @@ export default function SearchModal({ isOpen, onClose }: Props) {
             onChange={(e) => handleSearch(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search documentation..."
-            className="flex-1 text-slate-900 placeholder-slate-400 bg-transparent outline-none text-base"
+            className="flex-1 text-[var(--ink)] placeholder-[var(--ink-subtle)] bg-transparent !outline-none text-sm sm:text-base"
           />
           <button
             type="button"
             onClick={onClose}
-            className="text-xs bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 text-slate-400 cursor-pointer hover:bg-slate-200"
+            className="font-mono text-[11px] bg-[var(--surface-muted)] border border-[var(--border)] rounded px-1.5 py-0.5 text-[var(--ink-subtle)] cursor-pointer hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             aria-label="Close search"
           >
             ESC
@@ -161,13 +161,16 @@ export default function SearchModal({ isOpen, onClose }: Props) {
 
         {!query && (
           <div className="px-4 py-4">
-            <p className="text-xs text-slate-400 mb-2">Quick links</p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-subtle)] mb-2.5">
+              Quick links
+            </p>
             <div className="flex flex-wrap gap-2">
               {['linux', 'docker', 'kubernetes', 'database', 'cloud'].map((t) => (
                 <button
                   key={t}
+                  type="button"
                   onClick={() => navigate([t])}
-                  className={`text-xs px-2.5 py-1 rounded-full border ${TOPICS[t]?.borderClass} ${TOPICS[t]?.textClass} ${TOPICS[t]?.bgClass} font-medium hover:opacity-80 transition-opacity`}
+                  className="font-mono text-xs px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink)] font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors cursor-pointer"
                 >
                   {TOPICS[t]?.label}
                 </button>
