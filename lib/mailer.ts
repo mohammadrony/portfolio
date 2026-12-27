@@ -55,7 +55,7 @@ export async function sendInquiryNotification(input: {
     'Message:',
     input.message,
     '',
-    `Manage requests: https://${SITE_CONFIG.domain}/admin`,
+    `Open CRM: https://admin.${SITE_CONFIG.domain}`,
   ].filter(Boolean);
 
   await conn.transporter.sendMail({

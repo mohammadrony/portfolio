@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import { FaArrowRight } from 'react-icons/fa';
 import PublicShell from '../components/PublicShell';
-import MagneticButton from '../components/MagneticButton';
 import { designSystem } from '@/lib/design-system';
 
 declare global {
@@ -136,7 +135,16 @@ export default function ContactPage() {
               Get in Touch
             </h1>
             <p className="text-sm text-[var(--ink-muted)]">
-              Share your goal, stack, or engineering challenge below.
+              Share your goal, stack, or engineering challenge below, or{' '}
+              <a
+                href="https://cal.com/mohammadrony"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)] transition-colors"
+              >
+                book a 15 or 30 min call
+              </a>
+              .
             </p>
           </div>
 
@@ -240,14 +248,14 @@ export default function ContactPage() {
             )}
 
             <div className="pt-1">
-              <MagneticButton
+              <button
                 type="submit"
-                variant="primary"
                 disabled={status === 'submitting'}
-                icon={<FaArrowRight className="text-xs" />}
+                className={`${designSystem.components.buttonPrimary} disabled:opacity-60 disabled:cursor-not-allowed`}
               >
-                {status === 'submitting' ? 'Sending...' : 'Send Message'}
-              </MagneticButton>
+                <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
+                <FaArrowRight className="text-xs" aria-hidden="true" />
+              </button>
             </div>
           </form>
         </div>
