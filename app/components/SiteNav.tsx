@@ -35,7 +35,7 @@ export default function SiteNav() {
             aria-hidden="true"
           />
           <span className="font-calligraphic text-xl font-semibold tracking-wide group-hover:text-[var(--accent)] transition-colors">
-            M.R.
+            M. Rony
           </span>
         </Link>
 
