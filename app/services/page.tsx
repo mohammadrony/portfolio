@@ -33,8 +33,8 @@ export default function ServicesPage() {
             Goal-Based Engineering <span className="italic text-[var(--accent)]">Ownership</span>
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
-            I focus on complete technical outcomes rather than day-to-day ticket queues. Every
-            engagement is scoped around clear production goals and clean handoff to your team.
+            Scoped around clear production outcomes, maintainable architecture, and clean handoff to
+            your team.
           </p>
         </div>
       </section>
@@ -66,12 +66,20 @@ export default function ServicesPage() {
             </div>
           ))}
 
-          <div className="pt-4">
+          <div className="pt-4 flex flex-wrap items-center gap-6">
+            <a
+              href="https://cal.com/mohammadrony"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              Book a call -&gt;
+            </a>
             <Link
               href="/contact"
-              className="font-mono text-xs font-medium text-[var(--accent)] hover:underline"
+              className="font-mono text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] hover:underline"
             >
-              Get in touch -&gt;
+              Send a message -&gt;
             </Link>
           </div>
         </div>

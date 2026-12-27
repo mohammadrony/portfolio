@@ -135,16 +135,16 @@ export default function ContactPage() {
               Get in <span className="italic text-[var(--accent)]">Touch</span>
             </h1>
             <p className="text-sm text-[var(--ink-muted)]">
-              Share your goal, stack, or engineering challenge below, or{' '}
+              Tell me what you are building, or{' '}
               <a
                 href="https://cal.com/mohammadrony"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)] transition-colors"
+                className="text-[var(--accent)] font-medium underline underline-offset-4 hover:text-[var(--ink)] transition-colors"
               >
                 book a call
-              </a>
-              .
+              </a>{' '}
+              directly.
             </p>
           </div>
 

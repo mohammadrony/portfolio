@@ -5,7 +5,6 @@ import {
   FaGithub,
   FaLinkedin,
   FaYoutube,
-  FaBookOpen,
 } from 'react-icons/fa';
 import PublicShell from './components/PublicShell';
 import SplitFlapDisplay from './components/SplitFlapDisplay';
@@ -23,14 +22,16 @@ import {
 import { designSystem } from '@/lib/design-system';
 
 export default function HomePage() {
+  const featuredWork = CASE_STUDIES.slice(0, 2);
+
   return (
     <PublicShell>
       {/* HERO */}
       <section className="relative py-16 sm:py-24 border-b border-[var(--border)] bg-dot-grid">
         <div className="max-w-4xl mx-auto px-6 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/25 font-mono text-[11px] font-medium text-[var(--accent-deep)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent-bright)] animate-pulse" aria-hidden="true" />
-            Available for Remote Engagements | Dhaka, Bangladesh
+            <span className="h-2 w-2 rounded-full bg-[var(--accent-bright)]" aria-hidden="true" />
+            Dhaka, Bangladesh | Remote Worldwide
           </div>
 
           <div className="flex items-center gap-4">
@@ -49,7 +50,7 @@ export default function HomePage() {
                 {SITE_CONFIG.name}
               </h1>
               <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                Remote DevOps, Cloud &amp; Forward Deployed Engineer (FDE)
+                DevOps, Cloud &amp; Forward Deployed Engineer (FDE)
               </p>
             </div>
           </div>
@@ -105,26 +106,17 @@ export default function HomePage() {
             >
               <FaYoutube aria-hidden="true" /> YouTube
             </a>
-            <Link
-              href="/docs"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
-            >
-              <FaBookOpen aria-hidden="true" /> Docs
-            </Link>
           </div>
         </div>
       </section>
 
       {/* CAPABILITIES */}
-      <section className="py-16">
+      <section className="py-14">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-baseline justify-between gap-4 mb-6">
-            <div>
-              <p className={designSystem.typography.eyebrow}>Capabilities</p>
-              <h2 className="mt-1 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-                Core Engineering <span className="italic text-[var(--accent)]">Focus</span>
-              </h2>
-            </div>
+            <h2 className="font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+              Capabilities
+            </h2>
             <Link
               href="/services"
               className="font-mono text-xs font-medium text-[var(--accent)] hover:underline whitespace-nowrap"
@@ -160,26 +152,23 @@ export default function HomePage() {
 
       <GeometricDivider />
 
-      {/* SELECTED WORK */}
-      <section className="py-16">
+      {/* FEATURED WORK (teaser; full case studies & filters live on /work) */}
+      <section className="py-14">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-baseline justify-between gap-4 mb-6">
-            <div>
-              <p className={designSystem.typography.eyebrow}>Selected Work</p>
-              <h2 className="mt-1 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-                Production <span className="italic text-[var(--accent)]">Systems</span>
-              </h2>
-            </div>
+            <h2 className="font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+              Featured <span className="italic text-[var(--accent)]">Work</span>
+            </h2>
             <Link
               href="/work"
               className="font-mono text-xs font-medium text-[var(--accent)] hover:underline whitespace-nowrap"
             >
-              All projects -&gt;
+              All {CASE_STUDIES.length} case studies -&gt;
             </Link>
           </div>
 
           <div className="grid gap-4">
-            {CASE_STUDIES.map((study) => (
+            {featuredWork.map((study) => (
               <div
                 key={study.id}
                 className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 transition-all duration-200 hover:border-[var(--accent)]/45 hover:shadow-[var(--shadow-tinted)] hover:-translate-y-0.5"
@@ -214,14 +203,11 @@ export default function HomePage() {
       <GeometricDivider />
 
       {/* EXPERIENCE */}
-      <section className="py-16">
+      <section className="py-14">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="mb-6">
-            <p className={designSystem.typography.eyebrow}>Experience</p>
-            <h2 className="mt-1 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-              Engineering <span className="italic text-[var(--accent)]">Track Record</span>
-            </h2>
-          </div>
+          <h2 className="mb-6 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+            Experience
+          </h2>
 
           <div className="space-y-5 border-l-2 border-[var(--accent)]/25 pl-5">
             {EXPERIENCE_ITEMS.map((exp) => (
@@ -251,15 +237,12 @@ export default function HomePage() {
 
       <GeometricDivider />
 
-      {/* TRAINING, EDUCATION & CERTIFICATION */}
-      <section className="py-16">
+      {/* EDUCATION & CERTIFICATION */}
+      <section className="py-14">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="mb-6">
-            <p className={designSystem.typography.eyebrow}>Credentials</p>
-            <h2 className="mt-1 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-              Training, Education &amp; <span className="italic text-[var(--accent)]">Certification</span>
-            </h2>
-          </div>
+          <h2 className="mb-6 font-calligraphic text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+            Education &amp; <span className="italic text-[var(--accent)]">Credentials</span>
+          </h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {BACKGROUND_ITEMS.map((item) => (
               <div
@@ -297,10 +280,12 @@ export default function HomePage() {
       <GeometricDivider />
 
       {/* DOCS */}
-      <section className="py-14">
+      <section className="py-12">
         <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className={designSystem.typography.eyebrow}>Documentation</p>
+            <h2 className="font-calligraphic text-2xl sm:text-3xl font-semibold text-[var(--ink)]">
+              Engineering <span className="italic text-[var(--accent)]">Notes</span>
+            </h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {DOCS_TOPICS.map((topic) => (
                 <Link
