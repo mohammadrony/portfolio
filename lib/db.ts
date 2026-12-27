@@ -19,19 +19,34 @@ const globalForDb = globalThis as unknown as {
   schemaReady?: boolean;
 };
 
+function resolveConnectionString(): string | null {
+  const candidates = [
+    process.env.POSTGRES_URL,
+    process.env.DATABASE_URL_POOLED,
+    process.env.DATABASE_URL,
+  ].filter((v): v is string => Boolean(v && v.trim()));
+
+  // Prefer a standard postgres:// or postgresql:// URL (Prisma Postgres may put prisma+postgres:// in DATABASE_URL)
+  const directPg = candidates.find(
+    (url) => url.startsWith('postgres://') || url.startsWith('postgresql://')
+  );
+  return directPg ?? candidates[0] ?? null;
+}
+
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL);
+  return Boolean(resolveConnectionString());
 }
 
 export function getPool(): Pool {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = resolveConnectionString();
   if (!connectionString) {
-    throw new Error('DATABASE_URL is not configured.');
+    throw new Error('POSTGRES_URL or DATABASE_URL is not configured.');
   }
 
   if (!globalForDb.pgPool) {
     const useSsl =
       connectionString.includes('sslmode=require') ||
+      connectionString.includes('prisma.io') ||
       connectionString.includes('neon.tech') ||
       connectionString.includes('supabase.co') ||
       process.env.PGSSL === 'true';
