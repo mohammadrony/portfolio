@@ -142,7 +142,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="text-[var(--ink)] underline underline-offset-4 hover:text-[var(--accent)] transition-colors"
               >
-                book a 15 or 30 min call
+                book a call
               </a>
               .
             </p>
