@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { insertInquiry, isDatabaseConfigured } from '@/lib/db';
 import { sendInquiryNotification, isMailerConfigured } from '@/lib/mailer';
+import { pushLeadToTwenty, isTwentyConfigured } from '@/lib/twenty';
 import {
   getClientIp,
   hashIp,
@@ -80,6 +81,19 @@ export async function POST(request: Request) {
         ipHash,
       });
       savedId = saved.id;
+    }
+
+    if (isTwentyConfigured()) {
+      try {
+        await pushLeadToTwenty({
+          name,
+          email,
+          company,
+          message: details,
+        });
+      } catch (err) {
+        console.error('Failed to sync lead to Twenty CRM:', err);
+      }
     }
 
     if (isMailerConfigured()) {
