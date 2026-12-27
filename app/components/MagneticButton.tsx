@@ -59,27 +59,9 @@ export default function MagneticButton({
     className
   );
 
-  // Text roll on hover: two stacked labels translating vertically on group-hover
   const labelContent = (
     <>
-      <span className="relative inline-flex overflow-hidden leading-tight">
-        <span
-          className={classNames(
-            'inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            !prefersReducedMotion && 'group-hover:-translate-y-full'
-          )}
-        >
-          {children}
-        </span>
-        {!prefersReducedMotion && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 inline-block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-          >
-            {children}
-          </span>
-        )}
-      </span>
+      <span>{children}</span>
       {icon && (
         <span className="inline-flex items-center shrink-0" aria-hidden="true">
           {icon}

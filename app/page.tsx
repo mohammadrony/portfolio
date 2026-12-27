@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   FaArrowRight,
+  FaCalendarAlt,
   FaGithub,
   FaLinkedin,
   FaYoutube,
@@ -59,8 +60,16 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <MagneticButton
-              href="/contact"
+              href="https://cal.com/mohammadrony"
+              external
               variant="primary"
+              icon={<FaCalendarAlt className="text-xs" />}
+            >
+              Book a Call
+            </MagneticButton>
+            <MagneticButton
+              href="/contact"
+              variant="secondary"
               icon={<FaArrowRight className="text-xs" />}
             >
               Contact
