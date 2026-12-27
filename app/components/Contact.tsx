@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { FaEnvelope, FaLinkedin } from "react-icons/fa";
 import ScrollReveal from './ScrollReveal';
 
 const contactInfo = [

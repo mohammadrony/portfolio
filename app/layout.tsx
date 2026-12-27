@@ -1,58 +1,54 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
-import "./globals.css";
-import MagneticCursor from "./components/MagneticCursor";
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
+import './globals.css';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#f8f7f3',
 };
 
 export const metadata: Metadata = {
-  title: "Md. Rony | DevOps Engineer & Cloud Enthusiast",
+  title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
   description:
-    "Portfolio of Md. Rony, a DevOps Engineer from Bangladesh specializing in cloud infrastructure, CI/CD pipelines, Kubernetes, GitOps, and automation. Open to collaboration.",
+    'Independent DevOps, Cloud, and AI Infrastructure Engineer building production Kubernetes clusters, multi-tenant LiteLLM gateways, GPU OCR pipelines, and SOC 2 DevSecOps for engineering teams.',
   metadataBase: new URL('https://mohammadrony.com'),
   alternates: {
     canonical: '/',
   },
-  authors: [{ name: 'Md. Asaduzzaman Rony', url: 'https://mohammadrony.com' }],
+  authors: [{ name: 'Mohammad Rony', url: 'https://mohammadrony.com' }],
   openGraph: {
     type: 'website',
     url: 'https://mohammadrony.com',
-    title: "Md. Rony | DevOps Engineer & Cloud Enthusiast",
+    title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
     description:
-      "Portfolio of Md. Rony, a DevOps Engineer from Bangladesh specializing in cloud infrastructure, CI/CD pipelines, Kubernetes, GitOps, and automation.",
-    siteName: "Md. Rony's Portfolio",
+      'Production AI platforms, AWS EKS & Azure AKS clusters, GPU document pipelines, and DevSecOps automation for engineering teams.',
+    siteName: 'mohammadrony.com',
     images: [
       {
         url: '/og-image.png',
         width: 1731,
         height: 909,
-        alt: 'Md. Rony - DevOps Engineer portfolio banner',
+        alt: 'Mohammad Rony - DevOps, Cloud & AI Infrastructure Engineer',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Md. Rony | DevOps Engineer & Cloud Enthusiast",
+    title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
     description:
-      "Portfolio of Md. Rony, a DevOps Engineer from Bangladesh specializing in cloud infrastructure, CI/CD pipelines, Kubernetes, GitOps, and automation.",
+      'Production AI platforms, AWS EKS & Azure AKS clusters, GPU document pipelines, and DevSecOps automation.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -67,26 +63,41 @@ export const metadata: Metadata = {
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Md. Asaduzzaman Rony',
-  alternateName: 'Md. Rony',
+  name: 'Mohammad Rony',
+  alternateName: 'Md. Asaduzzaman Rony',
   url: 'https://mohammadrony.com',
+  email: 'mailto:contact@mohammadrony.com',
   image: 'https://mohammadrony.com/image.jpeg',
-  jobTitle: 'DevOps Engineer',
+  jobTitle: 'Independent AI Infrastructure & DevOps Engineer',
   description:
-    'DevOps Engineer specializing in cloud infrastructure, CI/CD pipelines, Kubernetes, GitOps, security compliance, and automation.',
+    'Independent DevOps and AI Infrastructure Engineer specializing in Kubernetes (AWS EKS, Azure AKS), LiteLLM gateways, GPU OCR pipelines, Terraform, GitOps, and SOC 2 DevSecOps.',
   knowsAbout: [
-    'DevOps', 'Cloud Infrastructure', 'Kubernetes', 'Docker', 'CI/CD',
-    'AWS', 'GCP', 'OpenShift', 'Terraform', 'Ansible', 'Jenkins', 'ArgoCD', 'GitOps',
-    'Prometheus', 'Grafana', 'Fluent Bit', 'CloudWatch', 'OpenTelemetry',
-    'HashiCorp Vault', 'Trivy', 'SOC 2', 'Linux', 'Python', 'Bash',
+    'AI Infrastructure',
+    'LiteLLM',
+    'MCP',
+    'DevOps',
+    'Cloud Infrastructure',
+    'Kubernetes',
+    'AWS EKS',
+    'Azure AKS',
+    'Terraform',
+    'Azure Bicep',
+    'ArgoCD',
+    'Kargo',
+    'OpenTelemetry',
+    'OpenObserve',
+    'Grafana',
+    'HashiCorp Vault',
+    'Trivy',
+    'SOC 2',
+    'PaddleOCR',
+    'Python',
   ],
   hasCredential: {
     '@type': 'EducationalOccupationalCredential',
-    name: 'Certified Kubernetes Administrator (CKA)',
+    name: 'Certified Kubernetes Administrator (CKA, 2024)',
     credentialCategory: 'Professional Certification',
     recognizedBy: { '@type': 'Organization', name: 'The Linux Foundation' },
-    validFrom: '2024-09-01',
-    validUntil: '2026-09-01',
   },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
@@ -106,22 +117,9 @@ const personSchema = {
   sameAs: [
     'https://github.com/mohammadrony',
     'https://linkedin.com/in/mohammadrony',
+    'https://www.youtube.com/@mohammadrony29',
   ],
 };
-
-const faviconScript = `
-  (function() {
-    const updateFavicon = (m) => {
-      const icon = document.querySelector("link[rel='icon']") || document.createElement('link');
-      icon.rel = 'icon';
-      icon.href = m.matches ? '/favicon-black.png' : '/favicon-white.png';
-      if (!icon.parentNode) document.head.appendChild(icon);
-    };
-    const m = window.matchMedia('(prefers-color-scheme: dark)');
-    m.addEventListener('change', updateFavicon);
-    updateFavicon(m);
-  })();
-`;
 
 export default function RootLayout({
   children,
@@ -130,16 +128,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <MagneticCursor />
-        <a href="#main-content" className="skip-link">Skip to main content</a>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        {/* nosemgrep: react-dangerouslysetinnerhtml */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <script dangerouslySetInnerHTML={{ __html: faviconScript }} />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-9XH5NHDQGZ"
           strategy="afterInteractive"

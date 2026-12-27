@@ -48,7 +48,7 @@ export default function DocsShell({ children, currentSlug, nav, topic, allTopics
   const toggleDesktop = () => setDesktopSidebarOpen(!desktopOpen);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
       <DocsNav
         onMenuClick={() => setSidebarOpen((prev) => !prev)}
         mobileSidebarOpen={sidebarOpen}

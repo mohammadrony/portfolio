@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { FaCheck } from 'react-icons/fa';
+import PublicShell from '../components/PublicShell';
+import { CAPABILITY_MODELS } from '@/lib/portfolio-data';
+import { designSystem } from '@/lib/design-system';
+
+export const metadata: Metadata = {
+  title: 'How I Work | Mohammad Rony',
+  description:
+    'Goal-based Forward Deployed Engineering, Cloud & Kubernetes platform engineering, and DevSecOps.',
+};
+
+export default function ServicesPage() {
+  return (
+    <PublicShell>
+      <section className="py-14 sm:py-16 border-b border-[var(--border)] bg-dot-grid">
+        <div className="max-w-4xl mx-auto px-6 space-y-3">
+          <p className={designSystem.typography.eyebrow}>How I Work</p>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+            Goal-Based Engineering Ownership
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl">
+            I focus on complete technical outcomes rather than day-to-day ticket queues. Every
+            engagement is scoped around clear production goals and clean handoff to your team.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14">
+        <div className="max-w-4xl mx-auto px-6 space-y-5">
+          {CAPABILITY_MODELS.map((model) => (
+            <div key={model.id} className={designSystem.components.card}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-lg font-semibold text-[var(--ink)]">{model.name}</h2>
+                <span className="font-mono text-xs font-medium px-2.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
+                  {model.focus}
+                </span>
+              </div>
+
+              <p className="mt-2 text-sm text-[var(--ink-muted)]">{model.summary}</p>
+
+              <ul className="mt-4 space-y-2 text-sm text-[var(--ink-muted)]">
+                {model.outcomes.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <FaCheck
+                      className="text-[11px] text-[var(--accent)] mt-1 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className="pt-4">
+            <Link
+              href="/contact"
+              className="font-mono text-xs font-medium text-[var(--accent)] hover:underline"
+            >
+              Get in touch -&gt;
+            </Link>
+          </div>
+        </div>
+      </section>
+    </PublicShell>
+  );
+}

@@ -2,58 +2,80 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { FaSearch, FaGithub } from 'react-icons/fa';
 import SearchModal from './SearchModal';
+import { SITE_CONFIG } from '@/lib/portfolio-data';
+
+const NAV_LINKS = [
+  { label: 'Work', href: '/work' },
+  { label: 'How I Work', href: '/services' },
+  { label: 'Docs', href: '/docs', active: true },
+  { label: 'Contact', href: '/contact' },
+];
 
 export default function DocsNavStatic() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-16 bg-white border-b border-slate-200 flex items-center gap-4 px-4 lg:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-slate-900 hover:text-slate-700">
-          <span className="text-lg">{'<'}</span>
-          <span>mohammadrony</span>
-          <span className="text-lg">{'>'}</span>
-        </Link>
+      <header className="sticky top-0 z-40 h-16 bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]">
+        <div className="max-w-4xl mx-auto px-6 h-full flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0"
+          >
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            {SITE_CONFIG.domain}
+          </Link>
 
-        <Link
-          href="/docs"
-          className="hidden lg:flex items-center gap-1.5 text-sm font-medium text-slate-900 transition-colors"
-          aria-current="page"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-          </svg>
-          Docs
-        </Link>
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
+                className={
+                  item.active
+                    ? 'relative px-3 py-2 rounded-lg text-sm font-medium text-[var(--ink)] bg-[var(--surface-muted)] whitespace-nowrap'
+                    : 'px-3 py-2 rounded-lg text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)]/60 whitespace-nowrap transition-colors'
+                }
+              >
+                {item.label}
+                {item.active && (
+                  <span
+                    className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="flex-1" />
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-2 text-xs font-mono text-[var(--ink-muted)] bg-[var(--surface)] border border-[var(--border-strong)] hover:border-[var(--ink)] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+              aria-label="Search documentation"
+            >
+              <FaSearch className="text-[11px]" aria-hidden="true" />
+              <span className="hidden sm:inline">Search</span>
+              <kbd className="hidden sm:inline text-[10px] bg-[var(--surface-muted)] border border-[var(--border)] rounded px-1 py-0.5 text-[var(--ink-subtle)]">
+                Ctrl+K
+              </kbd>
+            </button>
 
-        <button
-          onClick={() => setSearchOpen(true)}
-          className="flex items-center gap-2 text-sm text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
-          aria-label="Search documentation"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-            <circle cx="11" cy="11" r="8"/>
-            <path d="M21 21l-4.35-4.35"/>
-          </svg>
-          <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden sm:inline text-xs bg-white border border-slate-200 rounded px-1.5 py-0.5 text-slate-400">⌘K</kbd>
-        </button>
-
-        <a
-          href="https://github.com/mohammadrony"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-2 rounded-md text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-          aria-label="GitHub"
-        >
-          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-          </svg>
-        </a>
+            <a
+              href={SITE_CONFIG.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition-colors"
+              aria-label="GitHub"
+            >
+              <FaGithub className="text-base" />
+            </a>
+          </div>
+        </div>
       </header>
 
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
