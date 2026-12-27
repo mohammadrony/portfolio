@@ -19,9 +19,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
+  title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
   description:
-    'Independent DevOps, Cloud, and AI Infrastructure Engineer building production Kubernetes clusters, multi-tenant LiteLLM gateways, GPU OCR pipelines, and SOC 2 DevSecOps for engineering teams.',
+    'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh. Building production Kubernetes (AWS EKS, Azure AKS), LiteLLM AI gateways, GPU OCR pipelines, and SOC 2 DevSecOps for US and global teams.',
   metadataBase: new URL('https://mohammadrony.com'),
   alternates: {
     canonical: '/',
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://mohammadrony.com',
-    title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
+    title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
     description:
-      'Production AI platforms, AWS EKS & Azure AKS clusters, GPU document pipelines, and DevSecOps automation for engineering teams.',
+      'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh building production AI platforms, Kubernetes clusters, and DevSecOps automation for global teams.',
     siteName: 'mohammadrony.com',
     images: [
       {
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mohammad Rony | DevOps, Cloud & AI Infrastructure Engineer',
+    title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
     description:
-      'Production AI platforms, AWS EKS & Azure AKS clusters, GPU document pipelines, and DevSecOps automation.',
+      'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh working with US and global teams on Kubernetes and AI infrastructure.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -68,10 +68,12 @@ const personSchema = {
   url: 'https://mohammadrony.com',
   email: 'mailto:contact@mohammadrony.com',
   image: 'https://mohammadrony.com/image.jpeg',
-  jobTitle: 'Independent AI Infrastructure & DevOps Engineer',
+  jobTitle: 'Remote DevOps, Cloud & Forward Deployed Engineer (FDE)',
   description:
-    'Independent DevOps and AI Infrastructure Engineer specializing in Kubernetes (AWS EKS, Azure AKS), LiteLLM gateways, GPU OCR pipelines, Terraform, GitOps, and SOC 2 DevSecOps.',
+    'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh, specializing in Kubernetes (AWS EKS, Azure AKS), LiteLLM gateways, GPU OCR pipelines, Terraform, GitOps, and SOC 2 DevSecOps for US and global teams.',
   knowsAbout: [
+    'Forward Deployed Engineering',
+    'FDE',
     'AI Infrastructure',
     'LiteLLM',
     'MCP',
@@ -127,7 +129,23 @@ const websiteSchema = {
   name: 'Mohammad Rony',
   url: 'https://mohammadrony.com',
   description:
-    'Portfolio and technical documentation of Mohammad Rony, DevOps, Cloud, and AI Infrastructure Engineer.',
+    'Portfolio and technical documentation of Mohammad Rony, Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh.',
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Mohammad Rony - Remote DevOps & FDE Consulting',
+  url: 'https://mohammadrony.com',
+  email: 'contact@mohammadrony.com',
+  description:
+    'Remote DevOps, Kubernetes, Cloud, and Forward Deployed Engineering (FDE) services from Dhaka, Bangladesh for US, European, and global engineering teams.',
+  areaServed: ['United States', 'Europe', 'Worldwide'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dhaka',
+    addressCountry: 'BD',
+  },
 };
 
 export default function RootLayout({
@@ -150,6 +168,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        {/* nosemgrep: react-dangerouslysetinnerhtml */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-9XH5NHDQGZ"

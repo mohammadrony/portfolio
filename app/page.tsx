@@ -43,7 +43,7 @@ export default function HomePage() {
                 {SITE_CONFIG.name}
               </h1>
               <p className="text-sm text-[var(--ink-muted)]">
-                DevOps, Cloud & AI Infrastructure Engineer
+                Remote DevOps, Cloud &amp; Forward Deployed Engineer (FDE) | Dhaka, Bangladesh
               </p>
             </div>
           </div>
