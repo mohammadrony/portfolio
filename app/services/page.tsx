@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FaCheck } from 'react-icons/fa';
 import PublicShell from '../components/PublicShell';
+import IronTriangle from '../components/IronTriangle';
 import { CAPABILITY_MODELS } from '@/lib/portfolio-data';
 import { designSystem } from '@/lib/design-system';
 
@@ -65,6 +66,8 @@ export default function ServicesPage() {
               </ul>
             </div>
           ))}
+
+          <IronTriangle />
 
           <div className="pt-4 flex flex-wrap items-center gap-6">
             <a
