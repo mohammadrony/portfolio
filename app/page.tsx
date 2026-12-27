@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  FaArrowRight,
   FaCalendarAlt,
   FaGithub,
   FaLinkedin,
@@ -66,13 +65,6 @@ export default function HomePage() {
               icon={<FaCalendarAlt className="text-xs" />}
             >
               Book a Call
-            </MagneticButton>
-            <MagneticButton
-              href="/contact"
-              variant="secondary"
-              icon={<FaArrowRight className="text-xs" />}
-            >
-              Contact
             </MagneticButton>
             <MagneticButton href="/work" variant="secondary">
               View Work
