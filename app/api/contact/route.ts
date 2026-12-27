@@ -1,13 +1,20 @@
 import { NextResponse } from 'next/server';
-import { SITE_CONFIG } from '@/lib/portfolio-data';
+import { insertInquiry, isDatabaseConfigured } from '@/lib/db';
+import { sendInquiryNotification, isMailerConfigured } from '@/lib/mailer';
+import {
+  getClientIp,
+  hashIp,
+  checkRateLimit,
+  verifyTurnstileToken,
+} from '@/lib/security';
 
 interface InquiryPayload {
   name?: string;
   email?: string;
   company?: string;
-  service?: string;
-  timeline?: string;
   details?: string;
+  website?: string; // Honeypot field (must stay empty)
+  turnstileToken?: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -15,11 +22,42 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as InquiryPayload;
+
+    // Silent honeypot trap for automated bots
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      return NextResponse.json({
+        ok: true,
+        message: 'Message received. Thank you for reaching out.',
+      });
+    }
+
+    const clientIp = getClientIp(request);
+    const ipHash = hashIp(clientIp);
+
+    // Rate limit: 5 submissions per 15 minutes per IP
+    const rate = checkRateLimit(`contact:${ipHash}`, 5, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please wait a few minutes and try again.' },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(rate.retryAfterSec) },
+        }
+      );
+    }
+
+    // Verify Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured
+    const turnstile = await verifyTurnstileToken(body.turnstileToken ?? '', clientIp);
+    if (!turnstile.ok) {
+      return NextResponse.json(
+        { error: turnstile.error || 'Bot verification failed.' },
+        { status: 400 }
+      );
+    }
+
     const name = (body.name ?? '').trim().slice(0, 120);
     const email = (body.email ?? '').trim().slice(0, 160);
     const company = (body.company ?? '').trim().slice(0, 120);
-    const service = (body.service ?? 'other').trim().slice(0, 60);
-    const timeline = (body.timeline ?? '').trim().slice(0, 80);
     const details = (body.details ?? '').trim().slice(0, 3000);
 
     if (!name) {
@@ -32,57 +70,48 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please enter a message.' }, { status: 400 });
     }
 
-    // Forward to contact@mohammadrony.com via Resend when RESEND_API_KEY is configured
-    const resendKey = process.env.RESEND_API_KEY;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || `Portfolio <${SITE_CONFIG.email}>`;
-    const toEmail = process.env.CONTACT_TO_EMAIL || SITE_CONFIG.email;
-
-    if (resendKey) {
-      const emailText = [
-        `New inquiry from ${SITE_CONFIG.domain}`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Company: ${company || 'Not specified'}`,
-        `Engagement: ${service}`,
-        `Timeline: ${timeline || 'Not specified'}`,
-        '',
-        'Project Details:',
-        details,
-      ].join('\n');
-
-      const resendRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${resendKey}`,
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: email,
-          subject: `[mohammadrony.com] Project inquiry from ${name}`,
-          text: emailText,
-        }),
+    let savedId: number | undefined;
+    if (isDatabaseConfigured()) {
+      const saved = await insertInquiry({
+        name,
+        email,
+        company,
+        message: details,
+        ipHash,
       });
+      savedId = saved.id;
+    }
 
-      if (!resendRes.ok) {
-        return NextResponse.json(
-          {
-            error: `Could not deliver email right now. Please write directly to ${SITE_CONFIG.email}.`,
-          },
-          { status: 502 }
-        );
+    if (isMailerConfigured()) {
+      try {
+        await sendInquiryNotification({
+          id: savedId,
+          name,
+          email,
+          company,
+          message: details,
+        });
+      } catch (err) {
+        console.error('Failed to send contact email notification:', err);
+        // If DB saved it, still return success so user does not double-submit
+        if (!savedId) {
+          return NextResponse.json(
+            { error: 'Could not deliver message right now. Please try again shortly.' },
+            { status: 502 }
+          );
+        }
       }
     }
 
     return NextResponse.json({
       ok: true,
-      message: `Thanks ${name}. Your inquiry has been logged and I will reply to ${email} within 24 hours.`,
+      message: 'Message received. Thank you for reaching out.',
     });
-  } catch {
+  } catch (err) {
+    console.error('Contact API error:', err);
     return NextResponse.json(
-      { error: 'Invalid request body.' },
-      { status: 400 }
+      { error: 'Could not process request. Please try again.' },
+      { status: 500 }
     );
   }
 }
