@@ -121,6 +121,15 @@ const personSchema = {
   ],
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Mohammad Rony',
+  url: 'https://mohammadrony.com',
+  description:
+    'Portfolio and technical documentation of Mohammad Rony, DevOps, Cloud, and AI Infrastructure Engineer.',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -136,6 +145,11 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        {/* nosemgrep: react-dangerouslysetinnerhtml */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-9XH5NHDQGZ"
