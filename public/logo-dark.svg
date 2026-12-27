@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
-  <!-- Geometric R-Hexagon Molecular Mark (Mohammad Rony) -->
-  <!-- Bond from R to Hexagon -->
-  <line x1="184" y1="186" x2="226" y2="210" stroke="#1A1A1A" stroke-width="24" stroke-linecap="round"/>
-  <!-- Outer Hexagon -->
-  <polygon
-    points="318,158 410,211 410,317 318,370 226,317 226,211"
-    stroke="#1A1A1A"
-    stroke-width="24"
-    stroke-linejoin="round"
-    fill="none"
-  />
-  <!-- Inner Ring -->
-  <circle cx="318" cy="264" r="46" stroke="#1A1A1A" stroke-width="24" fill="none"/>
-  <!-- Bottom Vertical Bond -->
-  <line x1="318" y1="370" x2="318" y2="436" stroke="#1A1A1A" stroke-width="24" stroke-linecap="round"/>
-  <!-- Geometric R Letterform -->
+  <!-- Geometric R-Hexagon Molecular Mark with clean gap between R and hexagon bond -->
+  <!-- Geometric R Letterform (shifted up-left for visible breathing room) -->
   <path
-    d="M104 214V92H154C178 92 194 106 194 128C194 148 180 161 158 164L196 214M104 164H154"
+    d="M78 202V86H126C149 86 164 99 164 120C164 139 151 151 130 154L166 202M78 154H126"
     stroke="#1A1A1A"
     stroke-width="24"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
+  <!-- Bond from gap to Hexagon (visible gap from R) -->
+  <line x1="202" y1="194" x2="238" y2="215" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/>
+  <!-- Outer Hexagon -->
+  <polygon
+    points="330,162 422,215 422,321 330,374 238,321 238,215"
+    stroke="#1A1A1A"
+    stroke-width="22"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Inner Ring -->
+  <circle cx="330" cy="268" r="46" stroke="#1A1A1A" stroke-width="22" fill="none"/>
+  <!-- Bottom Vertical Bond -->
+  <line x1="330" y1="374" x2="330" y2="442" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/>
 </svg>
