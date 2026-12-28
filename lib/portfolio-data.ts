@@ -162,7 +162,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Nov 2025 - Present',
     url: 'https://dviz.tech',
     summary:
-      'AWS and Azure cloud infrastructure, Kubernetes (EKS), GitOps CI/CD, observability (OpenTelemetry, Grafana, OpenObserve), HashiCorp Vault, GPU/LLM infrastructure, and SOC 2 / ISO 27001 controls.',
+      'AWS and Azure infrastructure, Kubernetes (EKS) with Terraform, GitOps CI/CD, observability (OpenTelemetry, Grafana, OpenObserve), HashiCorp Vault, GPU/LLM infrastructure, and SOC 2 Type II controls.',
   },
   {
     company: 'Slangit Technologies FZCO',
@@ -170,7 +170,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Nov 2025 - Present',
     url: 'https://slangit.ai',
     summary:
-      'Cloud migration to private Azure AKS with Cilium CNI, modular Azure Bicep IaC, ArgoCD and Kargo GitOps, External Secrets, and OAuth2/OIDC integration.',
+      'Cloud migration to private Azure AKS with Cilium CNI, modular Azure Bicep IaC, ArgoCD and Kargo GitOps, External Secrets, Microsoft Entra ID, and Red Hat OpenShift.',
   },
   {
     company: 'Dynamic Solution Innovators Ltd.',
@@ -178,7 +178,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Sep 2023 - Aug 2025',
     url: 'https://dsinnovators.com',
     summary:
-      'CI/CD automation (Jenkins, ArgoCD, GitHub Actions), Kubernetes GitOps, Prometheus and Grafana observability, AWS, and database administration.',
+      'CI/CD automation (Jenkins, ArgoCD, GitHub Actions), Kubernetes GitOps, Prometheus, Grafana, and OpenTelemetry observability, AWS, and Linux servers.',
   },
 ];
 
