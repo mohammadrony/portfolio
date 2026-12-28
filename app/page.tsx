@@ -50,7 +50,7 @@ export default function HomePage() {
                 {SITE_CONFIG.name}
               </h1>
               <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                DevOps, Cloud &amp; Forward Deployed Engineer (FDE)
+                DevOps Engineer
               </p>
             </div>
           </div>

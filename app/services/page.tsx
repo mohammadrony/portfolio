@@ -9,12 +9,12 @@ import { designSystem } from '@/lib/design-system';
 export const metadata: Metadata = {
   title: 'How I Work | Mohammad Rony',
   description:
-    'Goal-based Forward Deployed Engineering, Cloud and Kubernetes platform engineering, and DevSecOps.',
+    'Goal-based DevOps, Cloud and Kubernetes platform engineering, DevSecOps, and AI infrastructure.',
   alternates: { canonical: '/services' },
   openGraph: {
     title: 'How I Work | Mohammad Rony',
     description:
-      'Goal-based Forward Deployed Engineering, Cloud and Kubernetes platform engineering, and DevSecOps.',
+      'Goal-based DevOps, Cloud and Kubernetes platform engineering, DevSecOps, and AI infrastructure.',
     url: 'https://mohammadrony.com/services',
     images: [{ url: '/og-image.png', width: 1731, height: 909 }],
   },

@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact | Mohammad Rony',
   description:
-    'Get in touch with Mohammad Rony for DevOps, Cloud, Kubernetes, AI Infrastructure, or Forward Deployed Engineering engagements.',
+    'Get in touch with Mohammad Rony for DevOps, Cloud, Kubernetes, DevSecOps, or AI infrastructure engagements.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact | Mohammad Rony',
     description:
-      'Get in touch with Mohammad Rony for DevOps, Cloud, Kubernetes, AI Infrastructure, or Forward Deployed Engineering.',
+      'Get in touch with Mohammad Rony for DevOps, Cloud, Kubernetes, DevSecOps, or AI infrastructure.',
     url: 'https://mohammadrony.com/contact',
     images: [{ url: '/og-image.png', width: 1731, height: 909 }],
   },

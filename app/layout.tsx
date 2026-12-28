@@ -26,9 +26,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
+  title: 'Mohammad Rony | DevOps Engineer',
   description:
-    'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh. Building production Kubernetes (AWS EKS, Azure AKS), LiteLLM AI gateways, GPU OCR pipelines, and SOC 2 DevSecOps for US and global teams.',
+    'Remote DevOps Engineer based in Dhaka, Bangladesh. Building production Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, AI infrastructure, and SOC 2 DevSecOps for global teams.',
   metadataBase: new URL('https://mohammadrony.com'),
   alternates: {
     canonical: '/',
@@ -37,25 +37,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://mohammadrony.com',
-    title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
+    title: 'Mohammad Rony | DevOps Engineer',
     description:
-      'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh building production AI platforms, Kubernetes clusters, and DevSecOps automation for global teams.',
+      'Remote DevOps Engineer from Bangladesh building production Kubernetes clusters, cloud platforms, AI infrastructure, and DevSecOps automation for global teams.',
     siteName: 'mohammadrony.com',
     images: [
       {
         url: '/og-image.png',
         width: 1731,
         height: 909,
-        alt: 'Mohammad Rony - DevOps, Cloud & AI Infrastructure Engineer',
+        alt: 'Mohammad Rony - DevOps Engineer',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mohammad Rony | Remote DevOps & Forward Deployed Engineer (FDE), Bangladesh',
+    title: 'Mohammad Rony | DevOps Engineer',
     description:
-      'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh working with US and global teams on Kubernetes and AI infrastructure.',
+      'Remote DevOps Engineer from Bangladesh working with US and global teams on Kubernetes, cloud platforms, and DevSecOps.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -74,15 +74,10 @@ const personSchema = {
   url: 'https://mohammadrony.com',
   email: 'mailto:contact@mohammadrony.com',
   image: 'https://mohammadrony.com/image.jpeg',
-  jobTitle: 'Remote DevOps, Cloud & Forward Deployed Engineer (FDE)',
+  jobTitle: 'DevOps Engineer',
   description:
-    'Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh, specializing in Kubernetes (AWS EKS, Azure AKS), LiteLLM gateways, GPU OCR pipelines, Terraform, GitOps, and SOC 2 DevSecOps for US and global teams.',
+    'Remote DevOps Engineer based in Dhaka, Bangladesh, specializing in Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, observability, AI infrastructure, and SOC 2 DevSecOps for global teams.',
   knowsAbout: [
-    'Forward Deployed Engineering',
-    'FDE',
-    'AI Infrastructure',
-    'LiteLLM',
-    'MCP',
     'DevOps',
     'Cloud Infrastructure',
     'Kubernetes',
@@ -98,7 +93,9 @@ const personSchema = {
     'HashiCorp Vault',
     'Trivy',
     'SOC 2',
-    'PaddleOCR',
+    'AI Infrastructure',
+    'LiteLLM',
+    'MCP',
     'Python',
   ],
   hasCredential: {
@@ -135,17 +132,17 @@ const websiteSchema = {
   name: 'Mohammad Rony',
   url: 'https://mohammadrony.com',
   description:
-    'Portfolio and technical documentation of Mohammad Rony, Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) from Bangladesh.',
+    'Portfolio and technical documentation of Mohammad Rony, Remote DevOps Engineer from Bangladesh.',
 };
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Mohammad Rony - Remote DevOps & FDE Consulting',
+  name: 'Mohammad Rony - Remote DevOps Consulting',
   url: 'https://mohammadrony.com',
   email: 'contact@mohammadrony.com',
   description:
-    'Remote DevOps, Kubernetes, Cloud, and Forward Deployed Engineering (FDE) services from Dhaka, Bangladesh for US, European, and global engineering teams.',
+    'Remote DevOps, Kubernetes, Cloud, and DevSecOps engineering services from Dhaka, Bangladesh for US, European, and global engineering teams.',
   areaServed: ['United States', 'Europe', 'Worldwide'],
   address: {
     '@type': 'PostalAddress',

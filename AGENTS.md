@@ -12,7 +12,7 @@ This file is the source of truth for design, copy, typography, color, and engine
 
 ## 1. Identity & Positioning
 - **Public Name:** Mohammad Rony (legal name `Md. Ashadousjaman Rony` is reserved for contracts, invoices, tax forms, and LLC documents).
-- **Positioning:** Remote DevOps, Cloud, and Forward Deployed Engineer (FDE) based in Dhaka, Bangladesh, working with US, European, and global engineering teams.
+- **Positioning:** Remote DevOps Engineer based in Dhaka, Bangladesh, working with US, European, and global engineering teams on cloud platforms, Kubernetes, DevSecOps, and AI infrastructure.
 - **Language:** 100% English copy across every page, heading, button, and metadata field. Keep writing plain, direct, human, and factual. Never use em dashes, en dashes, or generic AI filler words.
 
 ## 2. Color System (Prophetic Green & Pure White)
@@ -46,6 +46,6 @@ We do NOT place random Arabic text or heavy stereotypical clip-art on the site. 
 - **Single Responsibility:** No `/admin` dashboard inside `portfolio`. Twenty CRM lives separately at `https://admin.mohammadrony.com` (on-demand via `crm start` / `crm stop`).
 
 ## 5. Technical & SEO Standards
-- Keep `app/layout.tsx` metadata, canonical URLs (`https://mohammadrony.com`), `sitemap.xml`, `Person` JSON-LD, and `ProfessionalService` JSON-LD truthful and aligned with `Remote DevOps, Cloud & Forward Deployed Engineer (FDE), Bangladesh`.
+- Keep `app/layout.tsx` metadata, canonical URLs (`https://mohammadrony.com`), `sitemap.xml`, `Person` JSON-LD, and `ProfessionalService` JSON-LD truthful and aligned with `DevOps Engineer` (Remote, Dhaka, Bangladesh).
 - `/api/contact` must always save to Prisma Postgres, send Gmail notification via `lib/mailer.ts`, and wrap Twenty CRM sync (`lib/twenty.ts`) in `try/catch` so inquiries never fail when the local CRM is offline.
 - Run `pnpm build` before committing changes. Keep Semgrep security invariants (`isUnderContentDir()`, `{/* nosemgrep: react-dangerouslysetinnerhtml */}` on the same line) intact.

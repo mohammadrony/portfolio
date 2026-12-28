@@ -9,7 +9,7 @@ import { designSystem, classNames } from '@/lib/design-system';
 
 const CATEGORIES: CaseStudyCategory[] = [
   'All',
-  'AI & FDE',
+  'AI Infrastructure',
   'Cloud & Kubernetes',
   'DevSecOps',
 ];

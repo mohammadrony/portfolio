@@ -1,6 +1,6 @@
 export type CaseStudyCategory =
   | 'All'
-  | 'AI & FDE'
+  | 'AI Infrastructure'
   | 'Cloud & Kubernetes'
   | 'DevSecOps';
 
@@ -49,14 +49,14 @@ export const SITE_CONFIG = {
 export const SPLIT_FLAP_MESSAGES = [
   'AWS, Azure & GCP',
   'Kubernetes & GitOps',
-  'AI Infrastructure & FDE',
+  'AI & GPU Infrastructure',
   'Observability & OpenTelemetry',
   'SOC 2 & ISO 27001',
 ];
 
 export const CORE_CAPABILITIES = [
   'Cloud & Kubernetes: AWS, Azure, GCP, Kubernetes (EKS, AKS, OpenShift), Terraform, Bicep, ArgoCD, and Kargo.',
-  'AI Systems & FDE: Forward Deployed Engineering, multi-tenant LiteLLM gateways, MCP integrations, GPU inference, and Document AI / OCR.',
+  'AI Infrastructure: Multi-tenant LLM gateways (LiteLLM), MCP integrations, GPU inference, and Document AI / OCR pipelines.',
   'Observability: OpenTelemetry instrumentation, OpenObserve, Grafana (Loki, Tempo), and Prometheus.',
   'Security & Compliance: HashiCorp Vault, Kyverno, automated CI/CD security gates, Trivy, SOC 2, and ISO 27001.',
 ];
@@ -66,7 +66,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'ai-gateway',
     slug: 'multi-tenant-ai-gateway',
     title: 'Multi-Tenant AI Gateway & Observability Platform',
-    category: 'AI & FDE',
+    category: 'AI Infrastructure',
     summary:
       'Unified LLM gateway, MCP client integrations, and organization-scoped telemetry for multi-tenant AI products.',
     built:
@@ -79,7 +79,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'document-ai-ocr',
     slug: 'document-ai-ocr-pipeline',
     title: 'Enterprise GPU OCR & Document AI Pipeline',
-    category: 'AI & FDE',
+    category: 'AI Infrastructure',
     summary:
       'Multi-tenant document ingestion platform combining GPU-accelerated OCR, full-text search, and LLM analysis.',
     built:
@@ -94,7 +94,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Multi-Cloud Migration & GitOps Platform',
     category: 'Cloud & Kubernetes',
     summary:
-      'Migrated a microservices AI learning platform from AWS to private Azure Kubernetes Service with multi-stage GitOps.',
+      'Migrated a production microservices platform from AWS to private Azure Kubernetes Service with multi-stage GitOps.',
     built:
       'Private Azure AKS cluster with Cilium CNI, modular Azure Bicep, External Secrets, OAuth2/OIDC SSO, ArgoCD, and Kargo promotion.',
     outcome:
@@ -117,18 +117,6 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const CAPABILITY_MODELS: CapabilityModel[] = [
-  {
-    id: 'fde',
-    name: 'Forward Deployed Engineering (FDE) & AI Systems',
-    focus: 'End-to-end delivery',
-    summary:
-      'Working directly with product and engineering teams to take AI workflows from architecture to production.',
-    outcomes: [
-      'Multi-tenant LLM gateways (LiteLLM), MCP integrations, and agentic pipelines',
-      'GPU inference, Document AI / OCR, and search-backed RAG systems',
-      'Per-organization telemetry, cost controls, and privacy-safe logging',
-    ],
-  },
   {
     id: 'platform',
     name: 'Cloud & Kubernetes Platform Engineering',
@@ -153,16 +141,28 @@ export const CAPABILITY_MODELS: CapabilityModel[] = [
       'Automated CI/CD security gates, Trivy scanning, and SOC 2 / ISO 27001 controls',
     ],
   },
+  {
+    id: 'ai-infra',
+    name: 'AI & GPU Infrastructure',
+    focus: 'Production AI systems',
+    summary:
+      'Building reliable, observable cloud infrastructure to run LLM gateways, GPU workloads, and AI pipelines in production.',
+    outcomes: [
+      'Multi-tenant LLM gateways (LiteLLM), MCP integrations, and model routing',
+      'GPU inference, Document AI / OCR, and search-backed pipelines',
+      'Per-organization telemetry, cost controls, and privacy-safe logging',
+    ],
+  },
 ];
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     company: 'Dviz Technologies Inc.',
-    role: 'DevOps & AI Infrastructure Engineer',
+    role: 'DevOps Engineer',
     period: 'Nov 2025 - Present',
     url: 'https://dviz.tech',
     summary:
-      'AWS and Azure infrastructure, Kubernetes, LiteLLM AI Gateway, MCP tooling, OpenTelemetry, OpenObserve, Vault, and SOC 2 / ISO 27001 controls.',
+      'AWS and Azure cloud infrastructure, Kubernetes (EKS), GitOps CI/CD, observability (OpenTelemetry, Grafana, OpenObserve), HashiCorp Vault, GPU/LLM infrastructure, and SOC 2 / ISO 27001 controls.',
   },
   {
     company: 'Slangit Technologies FZCO',
@@ -170,7 +170,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: 'Nov 2025 - Present',
     url: 'https://slangit.ai',
     summary:
-      'AWS-to-Azure migration, private Azure AKS with Cilium CNI, Bicep IaC, ArgoCD, Kargo, and OAuth2/OIDC integration.',
+      'Cloud migration to private Azure AKS with Cilium CNI, modular Azure Bicep IaC, ArgoCD and Kargo GitOps, External Secrets, and OAuth2/OIDC integration.',
   },
   {
     company: 'Dynamic Solution Innovators Ltd.',
