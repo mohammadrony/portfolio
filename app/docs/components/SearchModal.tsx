@@ -32,14 +32,16 @@ export default function SearchModal({ isOpen, onClose }: Props) {
     fetch('/api/search-index')
       .then((r) => r.json())
       .then((data: SearchRecord[]) => {
-        setIndex(new Fuse(data, {
-          keys: [
-            { name: 'title', weight: 0.7 },
-            { name: 'excerpt', weight: 0.3 },
-          ],
-          threshold: 0.4,
-          includeScore: true,
-        }));
+        setIndex(
+          new Fuse(data, {
+            keys: [
+              { name: 'title', weight: 0.7 },
+              { name: 'excerpt', weight: 0.3 },
+            ],
+            threshold: 0.4,
+            includeScore: true,
+          }),
+        );
       });
   }, [isOpen, index]);
 
@@ -72,8 +74,16 @@ export default function SearchModal({ isOpen, onClose }: Props) {
   const handleSearch = (q: string) => {
     setQuery(q);
     setSelected(0);
-    if (!index || !q.trim()) { setResults([]); return; }
-    setResults(index.search(q).slice(0, 8).map((r) => r.item));
+    if (!index || !q.trim()) {
+      setResults([]);
+      return;
+    }
+    setResults(
+      index
+        .search(q)
+        .slice(0, 8)
+        .map((r) => r.item),
+    );
   };
 
   const navigate = (slug: string[]) => {
@@ -82,8 +92,14 @@ export default function SearchModal({ isOpen, onClose }: Props) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setSelected((s) => Math.min(s + 1, results.length - 1)); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); setSelected((s) => Math.max(s - 1, 0)); }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelected((s) => Math.min(s + 1, results.length - 1));
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelected((s) => Math.max(s - 1, 0));
+    }
     if (e.key === 'Enter' && results[selected]) navigate(results[selected].slug);
   };
 
@@ -101,8 +117,8 @@ export default function SearchModal({ isOpen, onClose }: Props) {
         {/* Search input */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)] focus-within:border-[var(--accent)]/50 transition-colors">
           <svg className="w-4 h-4 text-[var(--accent)] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-            <circle cx="11" cy="11" r="8"/>
-            <path d="M21 21l-4.35-4.35"/>
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
           </svg>
           <input
             ref={inputRef}
@@ -133,17 +149,17 @@ export default function SearchModal({ isOpen, onClose }: Props) {
                     onMouseEnter={() => setSelected(i)}
                     onClick={() => navigate(r.slug)}
                     className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                      i === selected ? 'bg-slate-50' : 'hover:bg-slate-50'
+                      i === selected ? 'bg-[var(--surface-muted)]' : 'hover:bg-[var(--surface-muted)]'
                     }`}
                   >
-                    <span className={topicConfig?.textClass || 'text-slate-400'}>
+                    <span className="text-[var(--accent)]">
                       <TopicIcon topic={r.topic} className="w-4 h-4" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-slate-900 truncate">{r.title}</div>
-                      <div className="text-xs text-slate-500 truncate mt-0.5">{r.excerpt}</div>
+                      <div className="text-sm font-medium text-[var(--ink)] truncate">{r.title}</div>
+                      <div className="text-xs text-[var(--ink-muted)] truncate mt-0.5">{r.excerpt}</div>
                     </div>
-                    <span className={`text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0 ${topicConfig?.badgeClass || 'bg-slate-100 text-slate-600'}`}>
+                    <span className="font-mono text-xs px-1.5 py-0.5 rounded font-medium flex-shrink-0 bg-[var(--accent-soft)] text-[var(--accent-deep)]">
                       {topicConfig?.label || r.topic}
                     </span>
                   </button>
@@ -154,16 +170,14 @@ export default function SearchModal({ isOpen, onClose }: Props) {
         )}
 
         {query && results.length === 0 && (
-          <div className="py-12 text-center text-sm text-slate-400">
-            No results for <span className="font-medium text-slate-600">&ldquo;{query}&rdquo;</span>
+          <div className="py-12 text-center text-sm text-[var(--ink-subtle)]">
+            No results for <span className="font-medium text-[var(--ink)]">&ldquo;{query}&rdquo;</span>
           </div>
         )}
 
         {!query && (
           <div className="px-4 py-4">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-subtle)] mb-2.5">
-              Quick links
-            </p>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-subtle)] mb-2.5">Quick links</p>
             <div className="flex flex-wrap gap-2">
               {['linux', 'docker', 'kubernetes', 'database', 'cloud'].map((t) => (
                 <button

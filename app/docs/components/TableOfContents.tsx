@@ -11,9 +11,7 @@ export default function TableOfContents({ headings }: Props) {
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    const els = headings
-      .map((h) => document.getElementById(h.id))
-      .filter(Boolean) as HTMLElement[];
+    const els = headings.map((h) => document.getElementById(h.id)).filter(Boolean) as HTMLElement[];
 
     if (!els.length) return;
 
@@ -26,7 +24,7 @@ export default function TableOfContents({ headings }: Props) {
           }
         }
       },
-      { rootMargin: '0px 0px -60% 0px', threshold: 0 }
+      { rootMargin: '0px 0px -60% 0px', threshold: 0 },
     );
 
     els.forEach((el) => observer.observe(el));
@@ -38,27 +36,30 @@ export default function TableOfContents({ headings }: Props) {
   return (
     <aside className="hidden xl:block w-56 flex-shrink-0">
       <div className="sticky top-24">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">
-          On this page
-        </p>
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-3">On this page</p>
         <nav aria-label="Table of contents">
-          <ul className="space-y-1">
-            {headings.map((h) => (
-              <li key={h.id} style={{ paddingLeft: h.level === 1 ? 0 : h.level === 2 ? 0 : 12 }}>
-                <a
-                  href={`#${h.id}`}
-                  className={`
-                    block text-sm py-0.5 leading-snug transition-colors truncate
-                    ${activeId === h.id
-                      ? 'text-slate-900 font-medium'
-                      : 'text-slate-500 hover:text-slate-700'
-                    }
-                  `}
-                >
-                  {h.text}
-                </a>
-              </li>
-            ))}
+          <ul className="space-y-1 border-l border-[var(--border)]">
+            {headings.map((h) => {
+              const isActive = activeId === h.id;
+              return (
+                <li key={h.id}>
+                  <a
+                    href={`#${h.id}`}
+                    style={{ paddingLeft: h.level <= 2 ? 12 : 22 }}
+                    className={`
+                      block -ml-px border-l-2 text-sm py-0.5 leading-snug transition-colors truncate
+                      ${
+                        isActive
+                          ? 'border-[var(--accent)] text-[var(--accent)] font-medium'
+                          : 'border-transparent text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                      }
+                    `}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>

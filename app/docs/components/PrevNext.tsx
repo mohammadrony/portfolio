@@ -10,14 +10,14 @@ export default function PrevNext({ neighbors }: Props) {
   if (!prev && !next) return null;
 
   return (
-    <nav className="flex items-center justify-between gap-4 mt-10 pt-8 border-t border-slate-200" aria-label="Previous and next pages">
+    <nav className="flex items-center justify-between gap-4 mt-10 pt-8 border-t border-[var(--border)]" aria-label="Previous and next pages">
       <div className="flex-1">
         {prev && (
           <Link
             href={`/docs/${prev.slug.join('/')}`}
-            className="motion-card-hairline group flex flex-col gap-0.5 p-4 rounded-xl border border-slate-200 hover:border-[var(--accent)]/45 hover:bg-slate-50 hover:-translate-y-0.5 transition-all duration-200"
+            className="motion-card-hairline group flex flex-col gap-0.5 p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/45 hover:shadow-[var(--shadow-tinted)] hover:-translate-y-0.5 transition-all duration-200"
           >
-            <span className="flex items-center gap-1 text-xs text-slate-400 group-hover:text-slate-600">
+            <span className="flex items-center gap-1 font-mono text-xs text-[var(--ink-subtle)] group-hover:text-[var(--accent)] transition-colors">
               <svg
                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
                 viewBox="0 0 24 24"
@@ -29,7 +29,7 @@ export default function PrevNext({ neighbors }: Props) {
               </svg>
               Previous
             </span>
-            <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900 truncate">{prev.title}</span>
+            <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors truncate">{prev.title}</span>
           </Link>
         )}
       </div>
@@ -37,9 +37,9 @@ export default function PrevNext({ neighbors }: Props) {
         {next && (
           <Link
             href={`/docs/${next.slug.join('/')}`}
-            className="motion-card-hairline group flex flex-col gap-0.5 p-4 rounded-xl border border-slate-200 hover:border-[var(--accent)]/45 hover:bg-slate-50 hover:-translate-y-0.5 transition-all duration-200 text-right w-full"
+            className="motion-card-hairline group flex flex-col gap-0.5 p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/45 hover:shadow-[var(--shadow-tinted)] hover:-translate-y-0.5 transition-all duration-200 text-right w-full"
           >
-            <span className="flex items-center justify-end gap-1 text-xs text-slate-400 group-hover:text-slate-600">
+            <span className="flex items-center justify-end gap-1 font-mono text-xs text-[var(--ink-subtle)] group-hover:text-[var(--accent)] transition-colors">
               Next
               <svg
                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -51,7 +51,7 @@ export default function PrevNext({ neighbors }: Props) {
                 <path d="M9 18l6-6-6-6" />
               </svg>
             </span>
-            <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900 truncate">{next.title}</span>
+            <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors truncate">{next.title}</span>
           </Link>
         )}
       </div>

@@ -55,32 +55,26 @@ export default function Sidebar({ currentSlug, nav, topic, allTopics, isOpen, on
   return (
     <>
       {/* Mobile overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-20 bg-black/30 lg:hidden"
-          onClick={onClose}
-          aria-hidden="true"
-        />
-      )}
+      {isOpen && <div className="fixed inset-0 z-20 bg-black/30 lg:hidden" onClick={onClose} aria-hidden="true" />}
 
       {/* Mobile drawer */}
       <aside
         className={`
-          fixed top-0 left-0 z-30 h-full w-72 bg-white border-r border-slate-200
+          fixed top-0 left-0 z-30 h-full w-72 bg-[var(--surface)] border-r border-[var(--border)]
           transform transition-transform duration-200 lg:hidden
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
           overflow-y-auto
         `}
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
-          <span className="font-semibold text-slate-900">Documentation</span>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+          <span className="font-semibold text-[var(--ink)]">Documentation</span>
           <button
             onClick={onClose}
-            className="p-1 rounded text-slate-500 hover:text-slate-700 hover:bg-slate-100"
+            className="p-1 rounded text-[var(--ink-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-muted)]"
             aria-label="Close sidebar"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <path d="M18 6L6 18M6 6l12 12"/>
+              <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -95,7 +89,7 @@ export default function Sidebar({ currentSlug, nav, topic, allTopics, isOpen, on
           ${desktopOpen ? 'w-72' : 'w-0'}
         `}
       >
-        <aside className="sticky top-16 h-[calc(100vh-4rem)] w-72 bg-white border-r border-slate-200 overflow-y-auto">
+        <aside className="sticky top-16 h-[calc(100vh-4rem)] w-72 bg-[var(--surface)] border-r border-[var(--border)] overflow-y-auto">
           <SidebarContent {...contentProps} onNavigate={() => {}} />
         </aside>
       </div>
@@ -120,7 +114,7 @@ function SidebarContent({ currentSlug, nav, topic, allTopics, expandedDirs, onTo
     <>
       {/* Topic switcher */}
       <div className="px-3 pt-4 pb-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2 px-1">Topics</p>
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-subtle)] mb-2 px-1">Topics</p>
         <div className="grid grid-cols-2 gap-1">
           {orderedTopics.map((t) => {
             const config = TOPICS[t];
@@ -132,13 +126,14 @@ function SidebarContent({ currentSlug, nav, topic, allTopics, expandedDirs, onTo
                 onClick={onNavigate}
                 className={`
                   flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-medium transition-colors
-                  ${isActive
-                    ? `${config.bgClass} ${config.textClass}`
-                    : 'text-slate-600 hover:bg-slate-100'
+                  ${
+                    isActive
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-deep)] border border-[var(--accent)]/20'
+                      : 'text-[var(--ink-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
                   }
                 `}
               >
-                <span className={isActive ? config.textClass : 'text-slate-400'}>
+                <span className={isActive ? 'text-[var(--accent)]' : 'text-[var(--ink-subtle)]'}>
                   <TopicIcon topic={t} className="w-3.5 h-3.5" />
                 </span>
                 {config?.label || t}
@@ -148,7 +143,7 @@ function SidebarContent({ currentSlug, nav, topic, allTopics, expandedDirs, onTo
         </div>
       </div>
 
-      <div className="border-t border-slate-100 mx-3 my-2" />
+      <div className="border-t border-[var(--border)] mx-3 my-2" />
 
       {/* Current topic nav */}
       <nav className="px-3 pb-8" aria-label="Documentation navigation">
@@ -158,13 +153,10 @@ function SidebarContent({ currentSlug, nav, topic, allTopics, expandedDirs, onTo
             onClick={onNavigate}
             className={`
               flex items-center gap-2 px-2 py-1.5 rounded-md text-sm font-semibold transition-colors
-              ${currentSlug.length === 1
-                ? `${TOPICS[topic]?.bgClass} ${TOPICS[topic]?.textClass}`
-                : 'text-slate-700 hover:bg-slate-100'
-              }
+              ${currentSlug.length === 1 ? 'bg-[var(--accent-soft)] text-[var(--accent-deep)]' : 'text-[var(--ink)] hover:bg-[var(--surface-muted)]'}
             `}
           >
-            <span className={TOPICS[topic]?.textClass}>
+            <span className="text-[var(--accent)]">
               <TopicIcon topic={topic} className="w-4 h-4" />
             </span>
             {TOPICS[topic]?.label || topic}
@@ -192,12 +184,12 @@ interface TreeProps {
   onToggle: (key: string) => void;
   onNavigate: () => void;
   depth: number;
-  topicConfig: typeof TOPICS[string];
+  topicConfig: (typeof TOPICS)[string];
 }
 
 function NavTree({ items, currentSlug, expandedDirs, onToggle, onNavigate, depth, topicConfig }: TreeProps) {
   return (
-    <ul className={depth > 0 ? 'ml-3 border-l border-slate-100 pl-2' : ''}>
+    <ul className={depth > 0 ? 'ml-3 border-l border-[var(--border)] pl-2' : ''}>
       {items.map((item) => {
         const key = item.slug.join('/');
         const isActive = key === currentSlug.join('/');
@@ -210,22 +202,25 @@ function NavTree({ items, currentSlug, expandedDirs, onToggle, onNavigate, depth
                 onClick={() => onToggle(key)}
                 className={`
                   w-full flex items-center justify-between gap-1 px-2 py-1.5 rounded-md text-sm transition-colors text-left
-                  ${isActive ? `${topicConfig?.bgClass} ${topicConfig?.textClass}` : 'text-slate-600 hover:bg-slate-50'}
+                  ${isActive ? 'bg-[var(--accent-soft)] text-[var(--accent-deep)] font-medium' : 'text-[var(--ink-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'}
                 `}
               >
                 <span className="flex items-center gap-1.5 truncate">
-                  <span className="text-slate-400">
+                  <span className={isActive ? 'text-[var(--accent)]' : 'text-[var(--ink-subtle)]'}>
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                      <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                      <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
                     </svg>
                   </span>
                   <span className="truncate">{item.title}</span>
                 </span>
                 <svg
-                  className={`w-3.5 h-3.5 flex-shrink-0 text-slate-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}
+                  className={`w-3.5 h-3.5 flex-shrink-0 text-[var(--ink-subtle)] transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
                 >
-                  <path d="M9 18l6-6-6-6"/>
+                  <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
 
@@ -251,16 +246,17 @@ function NavTree({ items, currentSlug, expandedDirs, onToggle, onNavigate, depth
               onClick={onNavigate}
               className={`
                 flex items-center gap-1.5 px-2 py-1.5 rounded-md text-sm transition-colors
-                ${isActive
-                  ? `${topicConfig?.bgClass} ${topicConfig?.textClass} font-medium`
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ${
+                  isActive
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-deep)] font-medium'
+                    : 'text-[var(--ink-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]'
                 }
               `}
             >
-              <span className={`flex-shrink-0 ${isActive ? topicConfig?.textClass : 'text-slate-300'}`}>
+              <span className={`flex-shrink-0 ${isActive ? 'text-[var(--accent)]' : 'text-[var(--border-strong)]'}`}>
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
                 </svg>
               </span>
               <span className="truncate">{item.title}</span>
