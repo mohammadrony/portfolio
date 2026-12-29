@@ -1,16 +1,7 @@
 import type { Metadata } from 'next';
 import fs from 'fs';
 import { notFound, redirect } from 'next/navigation';
-import {
-  getDocContent,
-  getTopicNav,
-  getAllDocSlugs,
-  extractHeadings,
-  getNavNeighbors,
-  getAllTopics,
-  slugToFilePath,
-  isSlugDirectory,
-} from '@/lib/docs';
+import { getDocContent, getTopicNav, getAllDocSlugs, extractHeadings, getNavNeighbors, getAllTopics, slugToFilePath, isSlugDirectory } from '@/lib/docs';
 import { markdownToHtml } from '@/lib/markdown';
 import { TOPICS } from '@/lib/docs-config';
 import DocsShell from '../components/DocsShell';
@@ -18,6 +9,7 @@ import Breadcrumb from '../components/Breadcrumb';
 import TableOfContents from '../components/TableOfContents';
 import PrevNext from '../components/PrevNext';
 import CopyCodeButton from '../components/CopyCodeButton';
+import { MotionReveal } from '../../components/MotionPrimitives';
 
 interface Props {
   params: Promise<{ slug: string[] }>;
@@ -36,7 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const topic = slug[0];
   const topicLabel = TOPICS[topic]?.label || topic;
   const title = `${doc.meta.title} | ${topicLabel} | Md. Rony Docs`;
-  const plainText = doc.content.replace(/```[\s\S]*?```/g, '').replace(/[#*`[\]()]/g, '').trim();
+  const plainText = doc.content
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/[#*`[\]()]/g, '')
+    .trim();
   const description = (doc.meta.description as string) || plainText.slice(0, 155);
   // Synced source files (yaml/sh/json/etc.) are code dumps, not articles - always noindex.
   const filePath = slugToFilePath(slug);
@@ -120,11 +115,10 @@ export default async function DocPage({ params }: Props) {
         {/* Main content */}
         <article className="flex-1 min-w-0 max-w-3xl">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /> {/* nosemgrep: react-dangerouslysetinnerhtml */}
-
           <Breadcrumb slug={slug} titles={titles} />
-
-          <div className="docs-prose" dangerouslySetInnerHTML={{ __html: htmlContent }} /> {/* nosemgrep: react-dangerouslysetinnerhtml */}
-
+          <MotionReveal immediate y={10}>
+            <div className="docs-prose" dangerouslySetInnerHTML={{ __html: htmlContent }} /> {/* nosemgrep: react-dangerouslysetinnerhtml */}
+          </MotionReveal>
           <CopyCodeButton />
           <PrevNext neighbors={neighbors} />
         </article>

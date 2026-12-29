@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react';
 import DocsNav from './DocsNav';
 import Sidebar from './Sidebar';
 import { NavItem } from '@/lib/docs';
+import { ScrollProgressBar } from '../../components/MotionPrimitives';
 
 interface Props {
   children: React.ReactNode;
@@ -39,16 +40,13 @@ function setDesktopSidebarOpen(value: boolean) {
 
 export default function DocsShell({ children, currentSlug, nav, topic, allTopics }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const desktopOpen = useSyncExternalStore(
-    subscribeDesktopSidebar,
-    getDesktopSidebarSnapshot,
-    getDesktopSidebarServerSnapshot
-  );
+  const desktopOpen = useSyncExternalStore(subscribeDesktopSidebar, getDesktopSidebarSnapshot, getDesktopSidebarServerSnapshot);
 
   const toggleDesktop = () => setDesktopSidebarOpen(!desktopOpen);
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <ScrollProgressBar />
       <DocsNav
         onMenuClick={() => setSidebarOpen((prev) => !prev)}
         mobileSidebarOpen={sidebarOpen}
@@ -65,9 +63,7 @@ export default function DocsShell({ children, currentSlug, nav, topic, allTopics
           onClose={() => setSidebarOpen(false)}
           desktopOpen={desktopOpen}
         />
-        <main className="flex-1 min-w-0">
-          {children}
-        </main>
+        <main className="flex-1 min-w-0">{children}</main>
       </div>
     </div>
   );

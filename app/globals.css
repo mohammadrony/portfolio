@@ -126,6 +126,44 @@ pre,
   animation: signalFlow 1.6s linear infinite;
 }
 
+/* Soft live availability dot pulse */
+@keyframes liveStatusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+
+.live-status-pulse {
+  animation: liveStatusPulse 2.4s ease-in-out infinite;
+}
+
+/* Precision emerald-to-brass top hairline reveal on card hover */
+.motion-card-hairline {
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-card-hairline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-bright), var(--gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.motion-card-hairline:hover::before {
+  width: 100%;
+}
+
 /* Skip link */
 .skip-link {
   position: absolute;
@@ -185,8 +223,13 @@ h3 {
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-signal-flow {
+  .animate-signal-flow,
+  .live-status-pulse {
     animation: none !important;
+  }
+
+  .motion-card-hairline::before {
+    transition: none !important;
   }
 
   html {
