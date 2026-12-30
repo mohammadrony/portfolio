@@ -14,7 +14,7 @@ const CLOUD_REGIONS: [number, number][] = [
   [-26.2041, 24.6849], // Africa (south)
   [23.685, 90.3563], // Bangladesh (center)
   [35.8617, 104.1954], // China (center)
-  [-25.2744, 133.7751], // Australia (center)
+  [-33.8688, 151.2093], // Australia (Sydney)
 ];
 
 const EMERALD_PRIMARY: [number, number, number] = [15 / 255, 107 / 255, 67 / 255];
