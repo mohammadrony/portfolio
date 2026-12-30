@@ -10,7 +10,8 @@ const CLOUD_REGIONS: [number, number][] = [
   [-14.235, -51.9253], // South America (center)
   [51.1657, 10.4515], // Europe (center)
   [21.4225, 39.8262], // Makkah
-  [6.6111, 20.9394], // Africa (center)
+  [6.6111, 20.9394], // Africa (central)
+  [-26.2041, 24.6849], // Africa (south)
   [23.685, 90.3563], // Bangladesh (center)
   [35.8617, 104.1954], // China (center)
   [-25.2744, 133.7751], // Australia (center)
