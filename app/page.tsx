@@ -5,6 +5,7 @@ import PublicShell from './components/PublicShell';
 import SplitFlapDisplay from './components/SplitFlapDisplay';
 import MagneticButton from './components/MagneticButton';
 import GeometricDivider from './components/GeometricDivider';
+import RemoteGlobe from './components/RemoteGlobe';
 import { MotionHeroSection, MotionReveal, MotionTimeline } from './components/MotionPrimitives';
 import { SITE_CONFIG, SPLIT_FLAP_MESSAGES, CORE_CAPABILITIES, CASE_STUDIES, EXPERIENCE_ITEMS, BACKGROUND_ITEMS, DOCS_TOPICS } from '@/lib/portfolio-data';
 import { designSystem } from '@/lib/design-system';
@@ -16,78 +17,86 @@ export default function HomePage() {
     <PublicShell>
       {/* HERO */}
       <MotionHeroSection id="hero" className="relative py-16 sm:py-24 border-b border-[var(--border)] bg-dot-grid">
-        <div className="max-w-4xl mx-auto px-6 space-y-6">
-          <MotionReveal immediate delay={0} y={14}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/25 font-mono text-[11px] font-medium text-[var(--accent-deep)]">
-              <span className="live-status-pulse h-2 w-2 rounded-full bg-[var(--accent-bright)]" aria-hidden="true" />
-              Remote Worldwide | Dhaka, Bangladesh
-            </div>
-          </MotionReveal>
-
-          <MotionReveal immediate delay={0.07} y={16}>
-            <div className="flex items-center gap-4">
-              <div className="relative h-16 w-16 rounded-full overflow-hidden ring-2 ring-[var(--accent)]/25 ring-offset-2 ring-offset-[var(--bg)] shrink-0">
-                <Image src="/image.jpeg" alt="Mohammad Rony" fill priority sizes="64px" className="object-cover" />
+        <div className="max-w-4xl mx-auto px-6 grid lg:grid-cols-[1fr_280px] items-center gap-10">
+          <div className="space-y-6 min-w-0">
+            <MotionReveal immediate delay={0} y={14}>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/25 font-mono text-[11px] font-medium text-[var(--accent-deep)]">
+                <span className="live-status-pulse h-2 w-2 rounded-full bg-[var(--accent-bright)]" aria-hidden="true" />
+                Remote Worldwide | Dhaka, Bangladesh
               </div>
+            </MotionReveal>
+
+            <MotionReveal immediate delay={0.07} y={16}>
+              <div className="flex items-center gap-4">
+                <div className="relative h-16 w-16 rounded-full overflow-hidden ring-2 ring-[var(--accent)]/25 ring-offset-2 ring-offset-[var(--bg)] shrink-0">
+                  <Image src="/image.jpeg" alt="Mohammad Rony" fill priority sizes="64px" className="object-cover" />
+                </div>
+                <div>
+                  <h1 className="font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] leading-none text-[var(--ink)]">
+                    {SITE_CONFIG.name}
+                  </h1>
+                  <p className="mt-1 text-sm text-[var(--ink-muted)]">DevOps Engineer</p>
+                </div>
+              </div>
+            </MotionReveal>
+
+            <MotionReveal immediate delay={0.14} y={16}>
+              <p className="text-lg sm:text-xl leading-relaxed text-[var(--ink)] max-w-2xl">
+                I design and ship{' '}
+                <span className="font-calligraphic italic text-2xl sm:text-[1.65rem] font-semibold text-[var(--accent)]">production cloud platforms</span>,
+                Kubernetes infrastructure, and AI systems across AWS, Azure, and GCP.
+              </p>
+            </MotionReveal>
+
+            <MotionReveal immediate delay={0.21} y={14}>
               <div>
-                <h1 className="font-calligraphic text-4xl sm:text-5xl font-semibold tracking-[-0.015em] leading-none text-[var(--ink)]">{SITE_CONFIG.name}</h1>
-                <p className="mt-1 text-sm text-[var(--ink-muted)]">DevOps Engineer</p>
+                <SplitFlapDisplay messages={SPLIT_FLAP_MESSAGES} label="FOCUS" />
               </div>
-            </div>
-          </MotionReveal>
+            </MotionReveal>
 
-          <MotionReveal immediate delay={0.14} y={16}>
-            <p className="text-lg sm:text-xl leading-relaxed text-[var(--ink)] max-w-2xl">
-              I design and ship{' '}
-              <span className="font-calligraphic italic text-2xl sm:text-[1.65rem] font-semibold text-[var(--accent)]">production cloud platforms</span>,
-              Kubernetes infrastructure, and AI systems across AWS, Azure, and GCP.
-            </p>
-          </MotionReveal>
+            <MotionReveal immediate delay={0.27} y={14}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <MagneticButton href="https://cal.com/mohammadrony" external variant="primary" icon={<FaCalendarAlt className="text-xs" />}>
+                  Book a Call
+                </MagneticButton>
+                <MagneticButton href="/work" variant="secondary">
+                  View Work
+                </MagneticButton>
+              </div>
+            </MotionReveal>
 
-          <MotionReveal immediate delay={0.21} y={14}>
-            <div>
-              <SplitFlapDisplay messages={SPLIT_FLAP_MESSAGES} label="FOCUS" />
-            </div>
-          </MotionReveal>
+            <MotionReveal immediate delay={0.33} y={12}>
+              <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-mono font-medium text-[var(--ink-muted)]">
+                <a
+                  href={SITE_CONFIG.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+                >
+                  <FaGithub aria-hidden="true" /> GitHub
+                </a>
+                <a
+                  href={SITE_CONFIG.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+                >
+                  <FaLinkedin aria-hidden="true" /> LinkedIn
+                </a>
+                <a
+                  href={SITE_CONFIG.links.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+                >
+                  <FaYoutube aria-hidden="true" /> YouTube
+                </a>
+              </div>
+            </MotionReveal>
+          </div>
 
-          <MotionReveal immediate delay={0.27} y={14}>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <MagneticButton href="https://cal.com/mohammadrony" external variant="primary" icon={<FaCalendarAlt className="text-xs" />}>
-                Book a Call
-              </MagneticButton>
-              <MagneticButton href="/work" variant="secondary">
-                View Work
-              </MagneticButton>
-            </div>
-          </MotionReveal>
-
-          <MotionReveal immediate delay={0.33} y={12}>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-mono font-medium text-[var(--ink-muted)]">
-              <a
-                href={SITE_CONFIG.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
-              >
-                <FaGithub aria-hidden="true" /> GitHub
-              </a>
-              <a
-                href={SITE_CONFIG.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
-              >
-                <FaLinkedin aria-hidden="true" /> LinkedIn
-              </a>
-              <a
-                href={SITE_CONFIG.links.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
-              >
-                <FaYoutube aria-hidden="true" /> YouTube
-              </a>
-            </div>
+          <MotionReveal immediate delay={0.18} y={16}>
+            <RemoteGlobe />
           </MotionReveal>
         </div>
       </MotionHeroSection>
