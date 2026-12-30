@@ -7,6 +7,7 @@ import { useReducedMotion } from 'framer-motion';
 const CLOUD_REGIONS: [number, number][] = [
   [40.7128, -74.006], // US (New York)
   [49.2827, -123.1207], // Canada (Vancouver)
+  [-23.5505, -46.6333], // South America (Sao Paulo)
   [50.1109, 8.6821], // Europe (Frankfurt)
   [55.7558, 37.6173], // Russia (Moscow)
   [21.4225, 39.8262], // Makkah
