@@ -5,16 +5,15 @@ import createGlobe from 'cobe';
 import { useReducedMotion } from 'framer-motion';
 
 const CLOUD_REGIONS: [number, number][] = [
-  [40.7128, -74.006], // US (New York)
-  [49.2827, -123.1207], // Canada (Vancouver)
-  [-23.5505, -46.6333], // South America (Sao Paulo)
-  [50.1109, 8.6821], // Europe (Frankfurt)
-  [55.7558, 37.6173], // Russia (Moscow)
+  [39.8283, -98.5795], // US (center)
+  [56.1304, -106.3468], // Canada (center)
+  [-14.235, -51.9253], // South America (center)
+  [51.1657, 10.4515], // Europe (center)
   [21.4225, 39.8262], // Makkah
-  [-1.2921, 36.8219], // Africa (Nairobi)
-  [23.8103, 90.4125], // Bangladesh (Dhaka)
-  [31.2304, 121.4737], // China (Shanghai)
-  [-33.8688, 151.2093], // Australia (Sydney)
+  [6.6111, 20.9394], // Africa (center)
+  [23.685, 90.3563], // Bangladesh (center)
+  [35.8617, 104.1954], // China (center)
+  [-25.2744, 133.7751], // Australia (center)
 ];
 
 const EMERALD_PRIMARY: [number, number, number] = [15 / 255, 107 / 255, 67 / 255];
