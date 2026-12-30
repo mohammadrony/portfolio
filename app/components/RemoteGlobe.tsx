@@ -11,26 +11,13 @@ const CLOUD_REGIONS: [number, number][] = [
   [51.5072, -0.1276], // Europe (London)
   [50.1109, 8.6821], // Europe (Frankfurt)
   [25.2048, 55.2708], // Middle East (Dubai)
+  [23.8103, 90.4125], // South Asia (Dhaka)
   [1.3521, 103.8198], // APAC (Singapore)
   [35.6762, 139.6503], // APAC (Tokyo)
   [-33.8688, 151.2093], // APAC (Sydney)
 ];
 
-// Global multi-region mesh connections across US, Europe, Middle East, and APAC
-const REGION_ARCS: [number, number][] = [
-  [0, 1], // US East <-> US West
-  [0, 3], // US East <-> London
-  [0, 2], // US East <-> Sao Paulo
-  [3, 4], // London <-> Frankfurt
-  [4, 5], // Frankfurt <-> Dubai
-  [5, 6], // Dubai <-> Singapore
-  [6, 7], // Singapore <-> Tokyo
-  [6, 8], // Singapore <-> Sydney
-  [1, 7], // US West <-> Tokyo
-];
-
 const EMERALD_PRIMARY: [number, number, number] = [15 / 255, 107 / 255, 67 / 255];
-const EMERALD_BRIGHT: [number, number, number] = [16 / 255, 185 / 255, 129 / 255];
 const WARM_BRASS: [number, number, number] = [184 / 255, 146 / 255, 58 / 255];
 
 export default function RemoteGlobe() {
@@ -68,18 +55,11 @@ export default function RemoteGlobe() {
       mapColor: EMERALD_PRIMARY,
       markerColor: WARM_BRASS,
       glowColor: [0.9, 0.97, 0.93],
-      arcColor: EMERALD_BRIGHT,
-      arcWidth: 0.55,
-      arcHeight: 0.22,
       markerElevation: 0.015,
       markers: CLOUD_REGIONS.map((location, idx) => ({
         location,
         size: idx % 2 === 0 ? 0.065 : 0.05,
         color: idx % 2 === 0 ? EMERALD_PRIMARY : WARM_BRASS,
-      })),
-      arcs: REGION_ARCS.map(([fromIdx, toIdx]) => ({
-        from: CLOUD_REGIONS[fromIdx],
-        to: CLOUD_REGIONS[toIdx],
       })),
     });
 
