@@ -5,20 +5,16 @@ import createGlobe from 'cobe';
 import { useReducedMotion } from 'framer-motion';
 
 const CLOUD_REGIONS: [number, number][] = [
-  [40.7128, -74.006], // US East (New York / Virginia)
-  [37.7749, -122.4194], // US West (San Francisco)
-  [-23.5505, -46.6333], // South America (Sao Paulo)
-  [51.5072, -0.1276], // Europe (London)
+  [40.7128, -74.006], // US (New York)
+  [49.2827, -123.1207], // Canada (Vancouver)
   [50.1109, 8.6821], // Europe (Frankfurt)
-  [25.2048, 55.2708], // Middle East (Dubai)
-  [23.8103, 90.4125], // South Asia (Dhaka)
-  [1.3521, 103.8198], // APAC (Singapore)
-  [35.6762, 139.6503], // APAC (Tokyo)
-  [-33.8688, 151.2093], // APAC (Sydney)
+  [21.4225, 39.8262], // Makkah
+  [-1.2921, 36.8219], // Africa (Nairobi)
+  [23.8103, 90.4125], // Bangladesh (Dhaka)
+  [-33.8688, 151.2093], // Australia (Sydney)
 ];
 
 const EMERALD_PRIMARY: [number, number, number] = [15 / 255, 107 / 255, 67 / 255];
-const WARM_BRASS: [number, number, number] = [184 / 255, 146 / 255, 58 / 255];
 
 export default function RemoteGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -53,13 +49,13 @@ export default function RemoteGlobe() {
       mapBaseBrightness: 0.02,
       baseColor: [0.97, 0.985, 0.975],
       mapColor: EMERALD_PRIMARY,
-      markerColor: WARM_BRASS,
+      markerColor: EMERALD_PRIMARY,
       glowColor: [0.9, 0.97, 0.93],
       markerElevation: 0.015,
-      markers: CLOUD_REGIONS.map((location, idx) => ({
+      markers: CLOUD_REGIONS.map((location) => ({
         location,
-        size: idx % 2 === 0 ? 0.065 : 0.05,
-        color: idx % 2 === 0 ? EMERALD_PRIMARY : WARM_BRASS,
+        size: 0.06,
+        color: EMERALD_PRIMARY,
       })),
     });
 
