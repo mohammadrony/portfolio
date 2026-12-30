@@ -4,18 +4,29 @@ import { useEffect, useRef } from 'react';
 import createGlobe from 'cobe';
 import { useReducedMotion } from 'framer-motion';
 
-const DHAKA: [number, number] = [23.8103, 90.4125];
-const GLOBAL_HUBS: [number, number][] = [
-  [40.7128, -74.006], // New York
-  [37.7749, -122.4194], // San Francisco
-  [-23.5505, -46.6333], // Sao Paulo
-  [51.5072, -0.1276], // London
-  [50.1109, 8.6821], // Frankfurt
-  [25.2048, 55.2708], // Dubai
-  [-1.2921, 36.8219], // Nairobi
-  [1.3521, 103.8198], // Singapore
-  [35.6762, 139.6503], // Tokyo
-  [-33.8688, 151.2093], // Sydney
+const CLOUD_REGIONS: [number, number][] = [
+  [40.7128, -74.006], // US East (New York / Virginia)
+  [37.7749, -122.4194], // US West (San Francisco)
+  [-23.5505, -46.6333], // South America (Sao Paulo)
+  [51.5072, -0.1276], // Europe (London)
+  [50.1109, 8.6821], // Europe (Frankfurt)
+  [25.2048, 55.2708], // Middle East (Dubai)
+  [1.3521, 103.8198], // APAC (Singapore)
+  [35.6762, 139.6503], // APAC (Tokyo)
+  [-33.8688, 151.2093], // APAC (Sydney)
+];
+
+// Global multi-region mesh connections across US, Europe, Middle East, and APAC
+const REGION_ARCS: [number, number][] = [
+  [0, 1], // US East <-> US West
+  [0, 3], // US East <-> London
+  [0, 2], // US East <-> Sao Paulo
+  [3, 4], // London <-> Frankfurt
+  [4, 5], // Frankfurt <-> Dubai
+  [5, 6], // Dubai <-> Singapore
+  [6, 7], // Singapore <-> Tokyo
+  [6, 8], // Singapore <-> Sydney
+  [1, 7], // US West <-> Tokyo
 ];
 
 const EMERALD_PRIMARY: [number, number, number] = [15 / 255, 107 / 255, 67 / 255];
@@ -33,8 +44,8 @@ export default function RemoteGlobe() {
     const size = 280;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Start centered near South Asia / Europe / Middle East
-    let phi = 3.15;
+    // Start centered across North Atlantic (US East & Europe)
+    let phi = 1.1;
     let theta = 0.25;
     let dragging = false;
     let pointerX = 0;
@@ -61,17 +72,14 @@ export default function RemoteGlobe() {
       arcWidth: 0.55,
       arcHeight: 0.22,
       markerElevation: 0.015,
-      markers: [
-        { location: DHAKA, size: 0.095, color: EMERALD_PRIMARY },
-        ...GLOBAL_HUBS.map((location) => ({
-          location,
-          size: 0.05,
-          color: WARM_BRASS,
-        })),
-      ],
-      arcs: GLOBAL_HUBS.map((to) => ({
-        from: DHAKA,
-        to,
+      markers: CLOUD_REGIONS.map((location, idx) => ({
+        location,
+        size: idx % 2 === 0 ? 0.065 : 0.05,
+        color: idx % 2 === 0 ? EMERALD_PRIMARY : WARM_BRASS,
+      })),
+      arcs: REGION_ARCS.map(([fromIdx, toIdx]) => ({
+        from: CLOUD_REGIONS[fromIdx],
+        to: CLOUD_REGIONS[toIdx],
       })),
     });
 
@@ -135,7 +143,7 @@ export default function RemoteGlobe() {
           ref={canvasRef}
           width={280}
           height={280}
-          aria-label="Interactive 3D globe showing worldwide remote engineering coverage from Dhaka"
+          aria-label="Interactive 3D globe showing multi-region cloud and global remote coverage"
           className="w-[280px] h-[280px] cursor-grab active:cursor-grabbing touch-none"
         />
       </div>

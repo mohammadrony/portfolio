@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Mohammad Rony | DevOps Engineer',
   description:
-    'Remote DevOps Engineer based in Dhaka, Bangladesh. Building production Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, AI infrastructure, and SOC 2 DevSecOps for global teams.',
+    'Remote DevSecOps & Cloud Engineer building production Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, AI infrastructure, and SOC 2 compliance for global teams.',
   metadataBase: new URL('https://mohammadrony.com'),
   alternates: {
     canonical: '/',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     url: 'https://mohammadrony.com',
     title: 'Mohammad Rony | DevOps Engineer',
     description:
-      'Remote DevOps Engineer from Bangladesh building production Kubernetes clusters, cloud platforms, AI infrastructure, and DevSecOps automation for global teams.',
+      'Remote DevSecOps & Cloud Engineer building production Kubernetes clusters, cloud platforms, AI infrastructure, and DevSecOps automation for global teams.',
     siteName: 'mohammadrony.com',
     images: [
       {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mohammad Rony | DevOps Engineer',
-    description: 'Remote DevOps Engineer from Bangladesh working with US and global teams on Kubernetes, cloud platforms, and DevSecOps.',
+    description: 'Remote DevSecOps & Cloud Engineer working with US, European, and global teams on Kubernetes, cloud platforms, and DevSecOps.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -73,7 +73,7 @@ const personSchema = {
   image: 'https://mohammadrony.com/image.jpeg',
   jobTitle: 'DevOps Engineer',
   description:
-    'Remote DevOps Engineer based in Dhaka, Bangladesh, specializing in Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, observability, AI infrastructure, and SOC 2 DevSecOps for global teams.',
+    'Remote DevSecOps & Cloud Engineer specializing in Kubernetes (AWS EKS, Azure AKS), Terraform, GitOps, observability, AI infrastructure, and SOC 2 DevSecOps for global teams.',
   knowsAbout: [
     'DevOps',
     'Cloud Infrastructure',
@@ -124,7 +124,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'Mohammad Rony',
   url: 'https://mohammadrony.com',
-  description: 'Portfolio and technical documentation of Mohammad Rony, Remote DevOps Engineer from Bangladesh.',
+  description: 'Portfolio and technical documentation of Mohammad Rony, Remote DevSecOps & Cloud Engineer.',
 };
 
 const serviceSchema = {
@@ -133,7 +133,7 @@ const serviceSchema = {
   name: 'Mohammad Rony - Remote DevOps Consulting',
   url: 'https://mohammadrony.com',
   email: 'contact@mohammadrony.com',
-  description: 'Remote DevOps, Kubernetes, Cloud, and DevSecOps engineering services from Dhaka, Bangladesh for US, European, and global engineering teams.',
+  description: 'Remote DevSecOps, Kubernetes, Cloud, and AI infrastructure engineering services for US, European, and global engineering teams.',
   areaServed: ['United States', 'Europe', 'Worldwide'],
   address: {
     '@type': 'PostalAddress',

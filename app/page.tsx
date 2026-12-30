@@ -22,7 +22,7 @@ export default function HomePage() {
             <MotionReveal immediate delay={0} y={14}>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/25 font-mono text-[11px] font-medium text-[var(--accent-deep)]">
                 <span className="live-status-pulse h-2 w-2 rounded-full bg-[var(--accent-bright)]" aria-hidden="true" />
-                Remote Worldwide | Dhaka, Bangladesh
+                Remote Worldwide
               </div>
             </MotionReveal>
 
