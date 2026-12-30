@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: 'Documentation | Mohammad Rony',
     description: 'Technical notes and guides on Kubernetes, Docker, Linux, AWS, Azure, GCP, and DevOps infrastructure.',
     url: 'https://mohammadrony.com/docs',
-    images: [{ url: '/og-image.png', width: 1731, height: 909 }],
+    images: [{ url: '/og-image.png', width: 1344, height: 756 }],
   },
   twitter: {
     card: 'summary_large_image',

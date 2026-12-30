@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `https://mohammadrony.com/docs/${slug.join('/')}`,
       type: 'article',
-      images: [{ url: '/og-image.png', width: 1731, height: 909 }],
+      images: [{ url: '/og-image.png', width: 1344, height: 756 }],
     },
     twitter: {
       card: 'summary_large_image',

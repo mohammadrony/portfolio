@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'How I Work | Mohammad Rony',
     description: 'Goal-based DevOps, Cloud and Kubernetes platform engineering, DevSecOps, and AI infrastructure.',
     url: 'https://mohammadrony.com/services',
-    images: [{ url: '/og-image.png', width: 1731, height: 909 }],
+    images: [{ url: '/og-image.png', width: 1344, height: 756 }],
   },
   twitter: {
     card: 'summary_large_image',

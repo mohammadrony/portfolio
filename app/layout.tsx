@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/og-image.png',
-        width: 1731,
-        height: 909,
+        width: 1344,
+        height: 756,
         alt: 'Mohammad Rony - DevOps Engineer',
         type: 'image/png',
       },
@@ -54,14 +54,11 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mohammad Rony | DevOps Engineer',
-    description:
-      'Remote DevOps Engineer from Bangladesh working with US and global teams on Kubernetes, cloud platforms, and DevSecOps.',
+    description: 'Remote DevOps Engineer from Bangladesh working with US and global teams on Kubernetes, cloud platforms, and DevSecOps.',
     images: ['/og-image.png'],
   },
   icons: {
-    icon: [
-      { url: '/logo-3d.png', type: 'image/png' },
-    ],
+    icon: [{ url: '/logo-3d.png', type: 'image/png' }],
     apple: '/logo-3d.png',
   },
 };
@@ -119,11 +116,7 @@ const personSchema = {
     addressRegion: 'Dhaka',
   },
   nationality: 'Bangladeshi',
-  sameAs: [
-    'https://github.com/mohammadrony',
-    'https://linkedin.com/in/mohammadrony',
-    'https://www.youtube.com/@mohammadrony29',
-  ],
+  sameAs: ['https://github.com/mohammadrony', 'https://linkedin.com/in/mohammadrony', 'https://www.youtube.com/@mohammadrony29'],
 };
 
 const websiteSchema = {
@@ -131,8 +124,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'Mohammad Rony',
   url: 'https://mohammadrony.com',
-  description:
-    'Portfolio and technical documentation of Mohammad Rony, Remote DevOps Engineer from Bangladesh.',
+  description: 'Portfolio and technical documentation of Mohammad Rony, Remote DevOps Engineer from Bangladesh.',
 };
 
 const serviceSchema = {
@@ -141,8 +133,7 @@ const serviceSchema = {
   name: 'Mohammad Rony - Remote DevOps Consulting',
   url: 'https://mohammadrony.com',
   email: 'contact@mohammadrony.com',
-  description:
-    'Remote DevOps, Kubernetes, Cloud, and DevSecOps engineering services from Dhaka, Bangladesh for US, European, and global engineering teams.',
+  description: 'Remote DevOps, Kubernetes, Cloud, and DevSecOps engineering services from Dhaka, Bangladesh for US, European, and global engineering teams.',
   areaServed: ['United States', 'Europe', 'Worldwide'],
   address: {
     '@type': 'PostalAddress',
@@ -163,24 +154,12 @@ export default function RootLayout({
           Skip to main content
         </a>
         {/* nosemgrep: react-dangerouslysetinnerhtml */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         {/* nosemgrep: react-dangerouslysetinnerhtml */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         {/* nosemgrep: react-dangerouslysetinnerhtml */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-9XH5NHDQGZ"
-          strategy="afterInteractive"
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-9XH5NHDQGZ" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];

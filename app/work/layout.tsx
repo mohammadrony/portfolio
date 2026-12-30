@@ -7,10 +7,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/work' },
   openGraph: {
     title: 'Work & Case Studies | Mohammad Rony',
-    description:
-      'Selected production systems: multi-tenant AI gateways, GPU OCR pipelines, AWS and Azure Kubernetes platforms, and DevSecOps.',
+    description: 'Selected production systems: multi-tenant AI gateways, GPU OCR pipelines, AWS and Azure Kubernetes platforms, and DevSecOps.',
     url: 'https://mohammadrony.com/work',
-    images: [{ url: '/og-image.png', width: 1731, height: 909 }],
+    images: [{ url: '/og-image.png', width: 1344, height: 756 }],
   },
   twitter: {
     card: 'summary_large_image',
