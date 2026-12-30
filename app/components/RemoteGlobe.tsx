@@ -8,9 +8,11 @@ const CLOUD_REGIONS: [number, number][] = [
   [40.7128, -74.006], // US (New York)
   [49.2827, -123.1207], // Canada (Vancouver)
   [50.1109, 8.6821], // Europe (Frankfurt)
+  [55.7558, 37.6173], // Russia (Moscow)
   [21.4225, 39.8262], // Makkah
   [-1.2921, 36.8219], // Africa (Nairobi)
   [23.8103, 90.4125], // Bangladesh (Dhaka)
+  [31.2304, 121.4737], // China (Shanghai)
   [-33.8688, 151.2093], // Australia (Sydney)
 ];
 
